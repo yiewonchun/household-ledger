@@ -1,288 +1,1575 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#182b30"><title>우리집 가계부 V21 | Household Ledger</title><style>
-:root{font-family:Inter,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;color:#213337;background:#f5f6f2}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:1240px;margin:auto;display:grid;grid-template-columns:235px 1fr;min-height:100vh}.side{background:#183139;color:#ecf4f0;padding:32px 19px;position:sticky;top:0;height:100vh}.brand{font-size:22px;font-weight:800;letter-spacing:-1px;padding:12px}.brand small{display:block;font-size:10px;letter-spacing:3px;color:#88bdb7;margin-bottom:10px}.nav{margin-top:38px;display:grid;gap:7px}.nav button{border:0;color:#afc9c8;background:transparent;text-align:left;border-radius:12px;padding:14px;font-size:14px}.nav button.active,.nav button:hover{color:#fff;background:#31565b}.sidefoot{position:absolute;bottom:25px;left:28px;right:25px;color:#abc2c0;font-size:12px;line-height:1.6}.main{padding:34px 42px 65px;min-width:0}.heading{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-bottom:27px}.eyebrow{font-size:11px;font-weight:800;color:#5a918a;letter-spacing:2.5px;text-transform:uppercase}.heading h1{font-size:32px;margin:7px 0 5px;letter-spacing:-1.5px}.muted{color:#80908b;font-size:13px}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid #cad9d3;background:#fff;color:#284a48;border-radius:10px;padding:11px 15px;font-size:13px;font-weight:700}.btn.primary{background:#1c6e62;border-color:#1c6e62;color:#fff}.btn.danger{color:#b34643;border-color:#efcecd}.metricgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:13px}.metric{background:#fff;border:1px solid #e5ebe5;border-radius:17px;padding:19px;min-height:114px;box-shadow:0 4px 16px #20363006}.metric span{font-size:12px;color:#788d86}.metric strong{display:block;font-size:25px;letter-spacing:-1px;margin-top:14px;font-variant-numeric:tabular-nums}.metric.accent{background:#214d4d;color:white}.metric.accent span{color:#b0d1c9}.metric .negative{color:#cb5555}.metric.accent .negative{color:#ffc5b8}.panel{background:white;border:1px solid #e2eae4;border-radius:18px;padding:22px;margin-top:19px;box-shadow:0 4px 15px #20363007}.panel h2{font-size:17px;letter-spacing:-.5px;margin:0 0 14px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.caption{font-size:12px;color:#85958f}.selectline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.field{border:1px solid #d6e2dc;background:#fff;color:#254340;border-radius:10px;padding:10px 12px;max-width:100%;min-width:0}.periodSelect{min-width:210px}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:18px}.chart{height:185px;display:flex;align-items:flex-end;gap:9px;border-bottom:1px solid #e2e9e5;padding:8px 4px 0;overflow:hidden}.barcol{flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:4px;height:100%;min-width:22px}.bars{height:calc(100% - 25px);display:flex;align-items:end;gap:3px;width:100%}.bars i{width:50%;display:block;border-radius:5px 5px 0 0;min-height:2px}.barcol small{font-size:10px;color:#7a9289}.legend{display:flex;gap:17px;font-size:12px;color:#70867c;margin-top:14px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.list{display:grid;gap:9px}.entry{display:grid;grid-template-columns:minmax(120px,1fr) 120px 94px 38px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #edf1ed}.entry input,.entry select{width:100%}.money{font-variant-numeric:tabular-nums}.entry .remove{border:0;color:#b96b65;background:#fdf3f1;border-radius:8px;padding:10px}.plus{border:1px dashed #a6c8bb;background:#f6fbf8;color:#246d60;padding:11px;border-radius:9px;margin-top:12px;font-weight:700}.sectiontotal{font-weight:800;font-size:16px}.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.pill{background:#f5f9f6;padding:13px;border-radius:12px}.pill span{font-size:12px;color:#698078;display:block}.pill strong{display:block;font-size:20px;margin-top:7px}.account{display:grid;grid-template-columns:minmax(130px,1fr) 125px 150px 40px;gap:9px;align-items:center;padding:8px 0;border-bottom:1px solid #eef3ef}.account input{width:100%}.empty{padding:33px;color:#728a7f;text-align:center;background:#f6f9f6;border-radius:12px}.notice{padding:14px;background:#fff9e9;border:1px solid #f1e2b5;border-radius:12px;font-size:12px;line-height:1.7;color:#78643c}.tabhidden{display:none}.foot{padding-top:25px;font-size:12px;color:#87968e}.periodList{display:grid;gap:8px;max-height:430px;overflow-y:auto}.perioditem{display:flex;align-items:center;justify-content:space-between;border:1px solid #e6ece8;background:white;padding:13px;border-radius:10px;cursor:pointer;text-align:left}.perioditem.selected{border-color:#4b8d80;background:#edf7f2}.settingsline{margin:16px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.hide{display:none!important}@media(max-width:900px){.shell{display:block}.side{height:auto;position:sticky;z-index:5;padding:12px 14px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:16px;padding:5px}.brand small{display:none}.nav{display:flex;margin:0;gap:2px}.nav button{font-size:12px;padding:9px}.sidefoot{display:none}.main{padding:24px 16px 70px}.metricgrid{grid-template-columns:repeat(2,1fr)}.twocol{grid-template-columns:1fr}.heading h1{font-size:26px}}@media(max-width:460px){.nav button{font-size:11px;padding:8px 6px}.brand{font-size:13px}.metric strong{font-size:21px}.metric{padding:14px;min-height:95px}.panel{padding:15px}.entry{grid-template-columns:minmax(90px,1fr) 90px 65px 30px;gap:5px}.entry input,.entry select{font-size:12px;padding:8px 5px}.summary{grid-template-columns:1fr 1fr}.account{grid-template-columns:minmax(85px,1fr) 93px 90px 32px}.btn{padding:9px 10px}}
-.billtable{width:100%;border-collapse:collapse;min-width:660px}.billtable th{text-align:left;font-size:12px;color:#68817a;padding:10px 7px}.billtable td{padding:7px;border-top:1px solid #ecf1ed}.billtable td input{width:100%}.billtable td:nth-child(2){width:130px}.billtable td:nth-child(3){width:120px}.billtable td:nth-child(4){width:150px}.tablewrap{overflow-x:auto}.accounthead{display:grid;grid-template-columns:minmax(130px,1fr) 125px 150px 40px;gap:9px;color:#7a8d86;font-size:11px;margin:17px 0 5px}.autoentry{background:#eaf6f1;border:1px solid #cae5d9;border-radius:10px;padding:13px;margin:7px 0}.autoentry small{color:#41806f}.hysarow{display:grid;grid-template-columns:140px minmax(120px,1fr) 130px 38px;gap:9px;align-items:center;padding:8px 0;border-bottom:1px solid #e8f0e9}.hysarow input{width:100%}@media(max-width:900px){.nav{overflow-x:auto;max-width:75vw}.nav button{white-space:nowrap}}@media(max-width:460px){.accounthead,.account{grid-template-columns:minmax(80px,1fr) 89px 84px 32px;gap:4px}.account .field{padding:8px 4px;font-size:11px}.hysarow{grid-template-columns:105px minmax(70px,1fr) 85px 30px;gap:4px}.hysarow .field{padding:8px 5px;font-size:11px}}
-.spendform{display:grid;grid-template-columns:145px minmax(150px,1fr) 175px 130px auto;gap:10px;align-items:end}.spendform label,.bankitem{display:grid;gap:7px;font-size:12px;color:#617b72}.spendform input,.spendform select{width:100%}.bankgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.bankitem{background:#f7faf7;padding:14px;border-radius:13px}.bankitem input{width:100%}@media(max-width:1050px){.spendform{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.bankgrid{grid-template-columns:1fr}.spendform{grid-template-columns:1fr}.nav{max-width:78vw!important}.nav button{font-size:11px}} .cloudgate{position:fixed;inset:0;z-index:999;background:#edf3f0;display:flex;align-items:center;justify-content:center;padding:20px}.cloudgate.is-hidden{display:none}.gatecard{width:min(100%,510px);padding:30px;background:#fff;border:1px solid #d7e4da;border-radius:22px;box-shadow:0 15px 55px #163d3520}.gatecard h1{font-size:26px;line-height:1.25}.gatecard p{line-height:1.6;color:#60766b}#cloudControls{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}.syncstate{font-size:12px;color:#527268;align-self:center}.gatecard .caption{line-height:1.55} @media(max-width:600px){.gatecard{padding:23px}.syncstate{flex-basis:100%}} .reconciliation{border:2px solid #6f9c8f;background:#fbfdfa}.final-number{font-size:clamp(27px,4vw,41px);font-variant-numeric:tabular-nums;color:#1b6258}.final-number.negative{color:#b34b46}.final-rows{display:grid;gap:0;margin-top:17px;border-top:1px solid #dce8df}.final-rows .row{padding:11px 2px;border-bottom:1px solid #e8eee9;font-size:14px}.final-rows strong{font-variant-numeric:tabular-nums}.final-total{background:#e9f4ee;margin-top:7px;padding:15px!important;border-radius:10px;font-weight:800}.final-total strong{font-size:22px}.reconciliation .caption{line-height:1.65}@media(max-width:480px){.final-rows .row{gap:8px;font-size:12px}.final-total strong{font-size:18px}} .roll-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}.roll-item{border-radius:12px;padding:15px;background:#f4f8f6}.roll-item small{color:#6b857b;display:block;margin-bottom:7px}.roll-item b{font-size:20px;font-variant-numeric:tabular-nums}.roll-note{font-size:12px;color:#6c8076;line-height:1.6;margin-top:12px}.chart-bars{display:grid;gap:10px}.chart-line{display:grid;grid-template-columns:minmax(110px,1.4fr) minmax(100px,3fr) 86px;gap:10px;align-items:center;font-size:12px}.chart-track{height:14px;background:#e9f1eb;border-radius:100px;overflow:hidden}.chart-fill{height:100%;background:#429889;border-radius:100px}.transfer-form{display:grid;grid-template-columns:repeat(4,minmax(100px,1fr)) auto;gap:9px;align-items:end}.transfer-form label{display:grid;gap:5px;font-size:12px;color:#60786b}.transfer-form input,.transfer-form select{width:100%}.transfer-row{padding:11px 0;border-bottom:1px solid #ecf0eb}.cat-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.cat-tag{border:1px solid #c7dbd0;padding:7px 10px;border-radius:20px;background:#f7faf8;color:#295f55;font-size:12px}@media(max-width:730px){.transfer-form{grid-template-columns:1fr 1fr}.chart-line{grid-template-columns:105px minmax(70px,1fr) 75px}} 
-/* V17: Original two-sheet accounting, without changing spending tracker. */
-#householdFinalPanel,#cashflowDashboard,#legacyCarryPanel,#legacySnapshotPanel,#legacySummaryGrid{display:none!important}
-.sheet-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.sheet-duo .panel{margin-top:0}
-.sheet-metric{border-radius:14px;background:#f2f7f3;padding:14px;display:grid;gap:5px}
-.sheet-metric small{color:#68857d;font-size:12px}
-.sheet-metric strong{font-size:24px;font-variant-numeric:tabular-nums}
-.sheet-rows{margin-top:12px}
-.sheet-rows .row{padding:13px 0;border-bottom:1px solid #e5ede7;flex-wrap:wrap}
-.sheet-rows .row:last-child{border-bottom:0}
-.sheet-rows .row span{max-width:70%}
-.sheet-total{background:#e7f3ed;border-radius:13px;padding:15px!important}
-.sheet-explain{color:#71877e;font-size:12px;line-height:1.7;margin:11px 0 0}
-.sheet-status{font-size:12px;color:#668077}
-@media(max-width:800px){.sheet-duo{grid-template-columns:1fr}}
-</style></head><body><div id="cloudGate" class="cloudgate" role="dialog" aria-modal="true" aria-labelledby="gateTitle"><div class="gatecard"><div class="eyebrow">PRIVATE CLOUD LEDGER</div><h1 id="gateTitle">우리집 가계부 / Household Ledger</h1><p id="cloudMessage">Firebase 설정을 확인하고 있습니다 / Checking cloud setup…</p><div id="cloudControls"><button class="btn primary" id="signInBtn" hidden>Google 로그인 / Sign in with Google</button><button class="btn primary" id="uploadLocalBtn" hidden>이 기기 기록을 클라우드에 올리기 / Upload this device's records</button><button class="btn" id="startBlankBtn" hidden>새 가계부 시작 / Start a new ledger</button></div><p class="caption" id="cloudHint">계좌번호나 Google 비밀번호를 이 앱에 입력하지 마세요 / Never enter bank account numbers or your Google password.</p></div></div><div class="shell" id="appShell"><aside class="side"><div class="brand"><small>PRIVATE FAMILY LEDGER</small>우리집 가계부 <span style="font-size:12px;font-weight:400">/ Household Ledger</span></div><nav class="nav"><button data-tab="dashboard" class="active">⌂ 대시보드 / Dashboard</button><button data-tab="budget">▤ 2주 예산 / Budget</button><button data-tab="spending">◈ 생활비 / Spending</button><button data-tab="actual">◉ 실제 잔액 / Balances</button><button data-tab="bills">◷ 월별 고정비 / Bills</button><button data-tab="settings">⚙ 관리 / Settings</button></nav><div class="sidefoot">PRIVATE BY DESIGN<br>Google 로그인 후 클라우드에 저장 / Secure cloud sync</div></aside><main class="main"><div class="heading"><div><div class="eyebrow">Household finance · Biweekly</div><h1 id="pageTitle">우리집 재무 현황</h1><div class="muted" id="subTitle">예산과 실제 잔액을 한눈에</div></div><div class="actions"><span id="syncStatus" class="syncstate">☁ 로그인 대기 / Sign in required</span><button id="signOutBtn" class="btn" type="button" hidden>로그아웃 / Sign out</button><select class="field periodSelect" id="periodSelect" aria-label="급여 기간 선택"></select><button class="btn primary" id="newPeriod">+ 새 2주 기간</button></div></div>
-<section id="dashboard"><div class="sheet-duo" id="originalSheets">
-  <div class="panel" style="border:1.5px solid #a6c8ba">
-    <div class="eyebrow">SHEET 1 · BIWEEKLY BUDGET</div>
-    <h2 style="font-size:20px;margin-top:12px">2주 예산과 저축 예상 / Budget & Estimated Savings</h2>
-    <p class="sheet-explain">기존 첫 번째 엑셀처럼 수입 − 예정 지출 = 이번에 추가로 저축할 수 있는 금액입니다. 카드 전체 잔액을 여기서 다시 빼지 않습니다.</p>
-    <div class="sheet-rows">
-      <div class="row"><span>급여·수입 / Planned Income</span><strong id="v17Income">—</strong></div>
-      <div class="row"><span>고정비·생활비 예산 / Planned Expenses</span><strong id="v17Expenses">—</strong></div>
-      <div class="row sheet-total"><span>이번 2주 예상 저축 가능액 / New Estimated Savings</span><strong id="v17Savings">—</strong></div>
-      <div class="row"><span>현재 순잔액 / Current Net (Cash − Cards)</span><strong id="v18CurrentNet">—</strong></div>
-      <div class="row sheet-total"><span>이번 2주 종료 예상 순잔액 / Projected Ending Net</span><strong id="v18ProjectedNet">—</strong></div>
-      <div class="row"><span>받을 돈 / Receivables (not yet collected)</span><strong id="v21LeftReceivables">—</strong></div>
-      <div class="row sheet-total" style="border:2px solid #75a48e;background:#e6f3ec"><span>받을 돈 포함 최종 예상 합계 / Final Projected Total Including Receivables</span><strong id="v21LeftFinal">—</strong></div>
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1c6e62" />
+  <title>2주 스팬딩 · Biweekly Spending</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Pretendard & Inter Fonts -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Pretendard', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef8f6',
+              100: '#d5eee9',
+              500: '#258a7b',
+              600: '#1c6e62',
+              700: '#16584e',
+            }
+          },
+          boxShadow: {
+            soft: '0 2px 14px rgba(24, 49, 57, 0.05)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #f5f6f2;
+      color: #213337;
+      -webkit-tap-highlight-color: transparent;
+      font-variant-numeric: tabular-nums;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes slideUp {
+      from { transform: translateY(18px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .animate-slide-up {
+      animation: slideUp 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen pb-16">
+
+  <!-- ==================== GOOGLE SIGN-IN OVERLAY GATE ==================== -->
+  <div id="authGate" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#edf3f0]/95 backdrop-blur-sm p-5">
+    <div class="bg-white w-full max-w-md rounded-3xl p-7 shadow-xl border border-[#d7e4da] animate-slide-up text-center">
+      <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-brand-50 text-brand-600 text-2xl mb-4">
+        💳
+      </div>
+      <div class="text-[11px] font-extrabold tracking-widest text-brand-600 uppercase mb-1">Private Cloud Sync</div>
+      <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">2주 스팬딩 · Biweekly Spending</h1>
+      <p id="authGateMsg" class="text-sm text-slate-600 mt-2.5 leading-relaxed">
+        Google 계정으로 로그인하면 폰과 랩탑에서 실시간으로 동기화됩니다.<br />
+        <span class="text-xs text-slate-400">Sign in with Google to sync across your phone & laptop.</span>
+      </p>
+
+      <div class="mt-6 space-y-2.5">
+        <button id="googleSignInBtn" type="button"
+          class="w-full py-3.5 px-4 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm transition active:scale-[0.99] flex items-center justify-center gap-2.5 shadow-sm">
+          <svg class="w-4 h-4 bg-white rounded-full p-0.5" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/>
+            <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1C3.3 21.3 7.3 24 12 24z"/>
+            <path fill="#FBBC05" d="M5.3 14.2c-.2-.7-.4-1.4-.4-2.2s.1-1.5.4-2.2V6.7H1.3C.5 8.3 0 10.1 0 12s.5 3.7 1.3 5.3l4-3.1z"/>
+            <path fill="#EA4335" d="M12 4.8c1.8 0 3.4.6 4.6 1.8l3.5-3.5C18 1.1 15.2 0 12 0 7.3 0 3.3 2.7 1.3 6.7l4 3.1c.9-2.9 3.6-5 6.7-5z"/>
+          </svg>
+          <span>Google 로그인 · Sign in with Google</span>
+        </button>
+      </div>
+
+      <p class="text-[11px] text-slate-400 mt-5 leading-relaxed">
+        기존 가계부(ledger) 데이터는 건드리지 않고 별도 공간에 안전하게 저장됩니다.
+      </p>
     </div>
-    <p class="sheet-explain">현재 실제 순잔액 + 이번 2주 예상 저축 가능액 = 이번 기간 종료 예상 순잔액. 이전 기간의 이월액은 별도로 더하지 않습니다. / Actual net + estimated savings = projected ending net. No separate carry-forward added.</p>
-    <p class="sheet-explain">※ 아직 입금되지 않은 수입과 아직 계좌·카드 잔액에 반영되지 않은 지출만 예산에 포함해야 중복되지 않습니다. / Only count future transactions not already reflected in account or card balances.</p>
   </div>
-  <div class="panel" style="border:1.5px solid #a6c8ba">
-    <div class="eyebrow">SHEET 2 · ACTUAL BALANCE SNAPSHOT</div>
-    <h2 style="font-size:20px;margin-top:12px">실제 계좌·카드 스냅샷 / Account & Card Snapshot</h2>
-    <p class="sheet-explain">기존 두 번째 엑셀처럼 현재 계좌·저축·현금과 카드 미결제 잔액을 그때그때 기록합니다. 카드 잔액은 이전 빚을 포함한 스냅샷이며 이번 2주의 새 비용으로 취급하지 않습니다.</p>
-    <div class="sheet-rows">
-      <div class="row"><span>체킹·일반저축·현금 / Cash, Checking & Savings</span><strong id="v17Cash">—</strong></div>
-      <div class="row"><span>카드 미결제액 / Card Balance Snapshot</span><strong id="v17Cards">—</strong></div>
-      <div class="row sheet-total"><span>현재 순잔액 / Net Cash Less Cards</span><strong id="v17ActualNet">—</strong></div>
-      <div class="row"><span>받을 돈 / Receivables (separate)</span><strong id="v17Receivables">—</strong></div>
-      <div class="row"><span>HYSA / High-Yield Savings (separate)</span><strong id="v17Hysa">—</strong></div>
-      <div class="row sheet-total" style="border:2px solid #75a48e;background:#e6f3ec"><span>받을 돈 포함 종료 예상 합계 / Projected Ending Net + Receivables</span><strong id="v17WithReceivables">—</strong></div>
+
+  <!-- ==================== MAIN APP CONTAINER ==================== -->
+  <div class="max-w-[580px] mx-auto px-4 pt-5 sm:pt-7">
+
+    <!-- Top Header -->
+    <header class="mb-5 space-y-3">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900">
+            2주 스팬딩 <span class="text-sm sm:text-base font-semibold text-slate-400">· Biweekly Spending</span>
+          </h1>
+          <div class="flex items-center flex-wrap gap-2 mt-1.5">
+            <span id="syncStatusPill" class="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-slate-600">
+              ☁ 연결 확인 중…
+            </span>
+            <button id="signOutBtn" type="button" class="hidden text-[11px] font-semibold text-slate-500 hover:text-rose-600 underline underline-offset-2 transition">
+              로그아웃 · Sign out
+            </button>
+          </div>
+        </div>
+
+        <!-- Header Action Buttons -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="exportCurrentBtn" type="button" title="CSV 내보내기 · Export CSV"
+            class="px-2.5 py-2 rounded-xl bg-white border border-slate-200/90 text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition shadow-soft active:scale-95 flex items-center gap-1 text-xs font-semibold">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+            </svg>
+            <span class="hidden sm:inline">CSV</span>
+          </button>
+          <button id="openSettingsBtn" type="button" title="설정 · Settings"
+            class="p-2 rounded-xl bg-white border border-slate-200/90 text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition shadow-soft active:scale-95">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </button>
+          <button id="newCycleBtn" type="button"
+            class="px-3 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition shadow-soft active:scale-95">
+            + 새 2주 시작 <span class="hidden sm:inline font-normal text-brand-100">· New 2 Weeks</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Segmented Tabs -->
+      <nav class="grid grid-cols-2 p-1 bg-[#e6ece8] rounded-2xl">
+        <button id="tabCurrent" type="button" class="py-2.5 text-xs sm:text-sm font-bold rounded-xl transition-all bg-white text-slate-900 shadow-sm">
+          이번 2주 <span class="text-slate-400 font-normal">· Current</span>
+        </button>
+        <button id="tabHistory" type="button" class="py-2.5 text-xs sm:text-sm font-bold rounded-xl transition-all text-slate-500 hover:text-slate-800 flex items-center justify-center gap-1.5">
+          <span>지난 기록 <span class="text-slate-400 font-normal">· History</span></span>
+          <span id="historyCountBadge" class="hidden text-[11px] px-1.5 py-0.5 rounded-full bg-brand-100 text-brand-700">0</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- ==================== VIEW 1: CURRENT 2 WEEKS ==================== -->
+    <main id="viewCurrent" class="space-y-4">
+
+      <!-- Dashboard Summary Card -->
+      <section class="bg-white rounded-3xl p-5 sm:p-6 shadow-soft border border-[#e5ebe5]">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span id="periodRangeText" class="text-xs font-semibold text-brand-700 bg-brand-50 px-2.5 py-1 rounded-lg">
+            2026.12.01 ~ 2026.12.14 (14일)
+          </span>
+          <span class="text-xs font-medium text-slate-400">
+            예산 · Budget <strong id="budgetTotalText" class="text-slate-700">$1,400.00</strong>
+          </span>
+        </div>
+
+        <div class="mb-1">
+          <div class="text-xs font-semibold text-slate-400">남은 예산 · Remaining</div>
+          <div id="remainingAmount" class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 mt-0.5">
+            $1,400.00
+          </div>
+        </div>
+
+        <!-- Spent vs Percent -->
+        <div class="flex items-center justify-between text-xs font-medium text-slate-500 mt-4 mb-2">
+          <span>사용 · Spent <strong id="totalSpentText" class="text-slate-800">$0.00</strong></span>
+          <span id="percentUsedText" class="font-bold text-emerald-600">0.0%</span>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+          <div id="budgetProgressBar" class="h-full rounded-full bg-emerald-500 transition-all duration-500 ease-out" style="width: 0%"></div>
+        </div>
+
+        <!-- Days Left & Daily Limit -->
+        <div class="grid grid-cols-2 gap-3 mt-5 pt-4 border-t border-slate-100">
+          <div class="bg-[#f5f8f6] rounded-2xl p-3">
+            <div class="text-[11px] font-medium text-slate-500">남은 일수 · Days Left</div>
+            <div id="daysLeftText" class="text-base font-extrabold text-slate-800 mt-0.5">14일 · 14d</div>
+          </div>
+          <div class="bg-[#f5f8f6] rounded-2xl p-3">
+            <div class="text-[11px] font-medium text-slate-500">하루 권장 · Daily Limit</div>
+            <div id="dailyAllowanceText" class="text-base font-extrabold text-brand-600 mt-0.5">$100.00</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Add Expense Card -->
+      <section class="bg-white rounded-3xl p-5 shadow-soft border border-[#e5ebe5]">
+        <h2 class="text-sm font-bold text-slate-900 mb-3.5">빠른 지출 입력 <span class="text-xs font-normal text-slate-400">· Quick Add Expense</span></h2>
+        <form id="quickAddForm" class="space-y-3">
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-1">날짜 · Date</label>
+              <input type="date" id="quickDate" required
+                class="w-full px-3 py-2.5 text-sm font-medium bg-[#f8faf9] border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600 focus:bg-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-1">금액 · Amount ($)</label>
+              <div class="relative">
+                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-sm font-bold text-slate-400">$</span>
+                <input type="number" id="quickAmount" step="0.01" min="0.01" inputmode="decimal" placeholder="0.00" required
+                  class="w-full pl-7 pr-3 py-2.5 text-sm font-bold bg-[#f8faf9] border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600 focus:bg-white" />
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-1">카테고리 · Category</label>
+              <select id="quickCategory" required
+                class="w-full px-3 py-2.5 text-sm font-medium bg-[#f8faf9] border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600 focus:bg-white">
+                <!-- Populated dynamically -->
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-1">메모 · Note</label>
+              <input type="text" id="quickMemo" maxlength="45" placeholder="e.g. Trader Joe's, Coffee"
+                class="w-full px-3 py-2.5 text-sm font-medium bg-[#f8faf9] border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-600 focus:bg-white" />
+            </div>
+          </div>
+
+          <button type="submit"
+            class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold transition active:scale-[0.99]">
+            + 지출 추가 · Add Expense
+          </button>
+        </form>
+      </section>
+
+      <!-- Category Filter & Summary Pills -->
+      <section class="bg-white rounded-3xl p-5 shadow-soft border border-[#e5ebe5]">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-sm font-bold text-slate-900">카테고리 요약 <span class="text-xs font-normal text-slate-400">· Categories</span></h2>
+          <button id="openCategoryEditorBtn" type="button" class="text-xs font-semibold text-brand-600 hover:text-brand-700 px-2.5 py-1 rounded-lg hover:bg-brand-50 transition">
+            편집 · Edit
+          </button>
+        </div>
+
+        <div id="activeFilterBanner" class="hidden mb-3 flex items-center justify-between bg-brand-50 text-brand-700 px-3 py-2 rounded-xl text-xs font-semibold">
+          <span id="activeFilterText"></span>
+          <button id="clearFilterBtn" type="button" class="underline hover:text-brand-900 ml-2 shrink-0">전체 보기 · Show All</button>
+        </div>
+
+        <div id="categoryPillsContainer" class="flex flex-wrap gap-2">
+          <!-- Dynamically rendered pills -->
+        </div>
+      </section>
+
+      <!-- Transactions List -->
+      <section class="bg-white rounded-3xl p-5 shadow-soft border border-[#e5ebe5]">
+        <div class="flex items-center justify-between mb-3.5">
+          <h2 class="text-sm font-bold text-slate-900">
+            지출 내역 <span class="text-xs font-normal text-slate-400">· Transactions</span>
+            <span id="txCountBadge" class="ml-1 text-xs font-semibold text-slate-400">0</span>
+          </h2>
+        </div>
+
+        <div id="transactionsList" class="divide-y divide-slate-100">
+          <!-- Dynamically rendered -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ==================== VIEW 2: HISTORY ==================== -->
+    <main id="viewHistory" class="hidden space-y-3">
+      <div id="historyListContainer" class="space-y-3">
+        <!-- Dynamically rendered -->
+      </div>
+    </main>
+
+  </div>
+
+  <!-- ==================== MODAL: EDIT TRANSACTION ==================== -->
+  <div id="editTxModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/40 backdrop-blur-[2px] p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-xl animate-slide-up">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base font-bold text-slate-900">지출 수정 <span class="text-xs font-normal text-slate-400">· Edit Expense</span></h3>
+        <button data-close-modal="editTxModal" class="p-1.5 rounded-full text-slate-400 hover:bg-slate-100">✕</button>
+      </div>
+      <form id="editTxForm" class="space-y-3.5">
+        <input type="hidden" id="editTxId" />
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 mb-1">날짜 · Date</label>
+            <input type="date" id="editTxDate" required class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 mb-1">금액 · Amount ($)</label>
+            <input type="number" id="editTxAmount" step="0.01" min="0.01" required class="w-full px-3 py-2.5 text-sm font-bold bg-slate-50 border border-slate-200 rounded-xl" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 mb-1">카테고리 · Category</label>
+          <select id="editTxCategory" required class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 mb-1">메모 · Note</label>
+          <input type="text" id="editTxMemo" maxlength="45" class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl" />
+        </div>
+        <div class="flex gap-2 pt-2">
+          <button type="button" data-close-modal="editTxModal" class="flex-1 py-3 rounded-xl text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200">취소 · Cancel</button>
+          <button type="submit" class="flex-1 py-3 rounded-xl text-sm font-bold text-white bg-brand-600 hover:bg-brand-700">저장 · Save</button>
+        </div>
+      </form>
     </div>
-    <p class="sheet-explain">위 카드·계좌 값은 현재 스냅샷입니다. 마지막 줄은 이번 2주 종료 예상 순잔액에 받을 돈을 더한 예상 합계입니다. HYSA는 제외합니다.</p>
   </div>
-</div>
-<div class="panel" style="margin-top:16px">
-  <div class="row" style="flex-wrap:wrap"><h2>실제 생활비 / Actual Spending</h2><button class="btn" onclick="setTab('spending')">생활비 기록 보기 / Open Spending</button></div>
-  <div class="summary"><div class="pill"><span>생활비 한도 / Budget</span><strong id="v17SpendLimit">—</strong></div><div class="pill"><span>이번 2주 실제 사용 / Spent</span><strong id="v17Spent">—</strong></div><div class="pill"><span>남은 생활비 / Left</span><strong id="v17SpendLeft">—</strong></div></div>
-  <p class="sheet-explain">생활비 지출 내역, 카테고리 추가·수정, 기간별 그래프는 기존 메뉴에 그대로 있습니다. 카드 잔액에 들어간 생활비는 여기서 다시 차감하지 않아요.</p>
-</div>
-<div class="metricgrid" id="legacySummaryGrid"><div class="metric"><span>예정 수입 / Planned Income</span><strong id="mIncome">—</strong></div><div class="metric"><span>예정 지출 / Planned Expenses</span><strong id="mExpense">—</strong></div><div class="metric"><span>보유 현금·저축 / Cash & Savings</span><strong id="mActual">—</strong></div><div class="metric"><span>카드값 합계 / Total Card Balances</span><strong id="mCardSpend">—</strong></div><div class="metric accent"><span>다음 2주 이월 예상액 / Carry Forward</span><strong id="mFinal">—</strong></div><div class="metric"><span>HYSA 잔액 / HYSA Savings</span><strong id="mHysa">—</strong></div><div class="metric"><span>받을 돈 / Receivables</span><strong id="mReceivable">—</strong></div></div><div class="panel" id="householdFinalPanel" style="border:2px solid #80aa9a;background:#f9fcfa">
-<div class="row" style="flex-wrap:wrap;align-items:flex-start"><div><div class="eyebrow">HOUSEHOLD FINAL FORECAST</div><h2 style="font-size:23px;margin:9px 0">이번 2주 예상 정산 / Projected Reconciliation</h2><p class="caption">현재 순잔액 + 이번 2주 예상 저축 가능액 = 종료 예상 순잔액. 받을 돈은 별도로 더해 마지막 합계에 표시합니다.</p></div><strong id="combinedForecast" class="final-number" style="font-size:36px">—</strong></div>
-<div class="final-rows" style="margin-top:18px">
-<div class="row"><span>현재 현금·체킹·일반저축 / Cash, Checking & Regular Savings</span><strong id="combinedCash">—</strong></div>
-<div class="row"><span>예정 수입 / Planned Income</span><strong id="combinedIncome">—</strong></div>
-<div class="row"><span>예정 지출 / Planned Expenses</span><strong id="combinedExpenses">—</strong></div>
-<div class="row"><span>카드 미결제 잔액 스냅샷 / Card Balance Snapshot</span><strong id="combinedCards">—</strong></div>
-<div class="row final-total" style="background:#e5f2ec;padding:14px;border-radius:12px"><span>이번 2주 종료 예상 순잔액 / Projected Ending Net</span><strong id="combinedCarry">—</strong></div>
-<div class="row"><span>받을 돈 (미입금) / Receivables (not yet collected)</span><strong id="combinedReceivables">—</strong></div>
-<div class="row final-total"><span>받을 돈 포함 예상 합계 / Projected Total Including Receivables</span><strong id="combinedResult">—</strong></div></div>
-<p class="caption">카드 잔액은 2주마다 스냅샷만 기록합니다. 실제 현금 이월액에는 받을 돈을 넣지 않지만, 마지막 참고 총합에는 더해 표시합니다. HYSA와 Spending Tracker는 기존대로 유지합니다.</p>
-<p class="notice" style="margin-top:12px">중복 주의 / Avoid double-counting: 이미 계좌 잔액에 입금된 급여는 예정 수입에서 제외하세요. 이미 계좌에서 빠져나간 지출은 예정 지출에서 제외하고, 카드값에 포함된 지출을 또 빼지 마세요. 이 수치는 조건부 예상액이지 현재 은행 잔고가 아닙니다.</p>
-</div><div class="panel" id="legacyCarryPanel" style="display:none"><div class="row" style="flex-wrap:wrap"><h2>이전 2주 잔액 이월 / Balance Carried Forward</h2><span class="caption" id="carryDate">—</span></div><div class="roll-grid"><div class="roll-item"><small>이전 2주 이월액 / Previous Carry-forward</small><b id="carryNet">—</b></div><div class="roll-item"><small>이전 기간 받을 돈 / Prior Receivables</small><b id="carryReceivable">—</b></div><div class="roll-item"><small>이전 현금·저축 참고 / Previous Cash & Savings (reference)</small><b id="carryCash">—</b></div><div class="roll-item"><small>다음 2주 이월액 / Carry Forward</small><b id="carryProjected">—</b></div></div><p class="roll-note" id="carryNote">현금·저축 잔액은 참고용이며 이월액에 중복 가산되지 않습니다.</p><div class="settingsline"><label>엑셀 이월액 직접 지정 / Opening override ($) <input id="openingOverride" class="field" type="number" step="0.01" placeholder="자동 계산 / Automatic" style="width:175px"></label><span class="caption">기존 엑셀과 차이가 있을 때만 입력하세요. 빈칸이면 이전 기간의 최종 예상 이월액을 사용합니다. / Optional override</span></div></div><div class="panel" id="cashflowDashboard"><div class="row" style="flex-wrap:wrap"><h2>이번 2주 현금 흐름 / Biweekly Cash Flow</h2><span class="caption">예산 기준 · 실제 계좌 잔액과 별도 / Budget-based</span></div><div class="roll-grid"><div class="roll-item"><small>이전 이월액 / Opening</small><b id="cfOpening">—</b></div><div class="roll-item"><small>이번 2주 수입 / Income</small><b id="cfIncome">—</b></div><div class="roll-item"><small>이번 2주 예정 지출 / Expenses</small><b id="cfExpense">—</b></div><div class="roll-item"><small>카드 부채 반영 순잔액 / Net After Card Debt</small><b id="cfClosing">—</b></div></div><div class="roll-grid" style="margin-top:12px"><div class="roll-item"><small>현재 받을 돈 / Current Receivables</small><b id="cfReceivable">—</b></div><div class="roll-item"><small>현재 HYSA / HYSA Balance</small><b id="cfHysa">—</b></div><div class="roll-item"><small>현금·체킹·일반저축 / Cash, Checking & Savings</small><b id="cfCash">—</b></div></div><p class="caption" style="margin-top:14px">받을 돈과 HYSA는 참고용으로만 표시하며, 현재 현금·체킹·일반 저축 합계 및 실제 순잔액에 포함하지 않습니다. HYSA 이체 시 일반 계좌 잔액은 변경됩니다. 생활비는 카드 잔액에 포함되어 재차 차감하지 않습니다.</p></div><div class="panel reconciliation" id="legacySnapshotPanel"><div class="row" style="flex-wrap:wrap"><div><div class="eyebrow">BIWEEKLY RECONCILIATION</div><h2 style="margin:7px 0 3px">실제 계좌 정산 (참고) / Account Snapshot (Reference)</h2><p class="caption">일반 계좌잔액 − 미결제 카드잔액 (HYSA 제외, 이월 예산과 별도) / Actual account net, separate from projected cash flow</p></div><strong id="finalSummaryValue" class="final-number">—</strong></div><div class="final-rows"><div class="row"><span>현금·체킹·일반저축 / Cash, Checking & Savings</span><strong id="finalCash">—</strong></div><div class="row"><span>카드값 합계 / Total Card Balances</span><strong id="finalCards">—</strong></div><div class="row"><span>2주 생활비 (참고·이미 카드에 포함) / Spending (included in cards)</span><strong id="finalSpent">—</strong></div><div class="row final-total"><span>현재 계좌 순잔액 (참고) / Actual Snapshot (Reference)</span><strong id="finalResult">—</strong></div></div><div class="final-rows"><div class="row"><span>이전 기간 최종 예상액 / Previous Forecast</span><strong id="reconOpening">—</strong></div><div class="row"><span>이번 기간 예상 증감 / Planned Net Change</span><strong id="reconBudgetChange">—</strong></div><div class="row"><span>다음 2주 이월액 / Carry Forward</span><strong id="reconProjected">—</strong></div><div class="row"><span>현재 계좌 순잔액 (참고) / Actual Snapshot (Reference)</span><strong id="reconActual">—</strong></div><div class="row"><span>현재 계좌 순잔액과 예상액 차이 (참고) / Snapshot Variance</span><strong id="reconVariance">—</strong></div></div><div class="final-rows"><div class="row"><span>받을 돈 / Receivables (not yet collected)</span><strong id="finalReceivable">—</strong></div><div class="row final-total"><span>실제 순잔액 + 받을 돈 / Net + Receivables (reference)</span><strong id="snapshotWithReceivables">—</strong></div></div><p class="caption">중요: 현재 실제 순잔액은 계좌/카드의 잔액을 기반으로 한 시점별 수치입니다. 이 금액을 이전 이월액에서 다시 빼지 않습니다. / The actual net is a snapshot, not a new expense.</p><p class="caption">생활비 내역은 예산 관리용으로만 표시하며 최종 합계에서 다시 차감하지 않습니다. / Spending is tracked for budgeting but is not deducted again from the final total.</p></div><div class="twocol"><div class="panel"><div class="row"><h2>2주 수입 · 지출 추이</h2><span class="caption">최근 10개 예산 기간</span></div><div class="chart" id="chart"></div><div class="legend"><span><i class="dot" style="background:#429889"></i>수입</span><span><i class="dot" style="background:#e3ae79"></i>지출</span></div></div><div class="panel"><h2>이번 기간 요약</h2><div class="summary"><div class="pill"><span>수입 항목</span><strong id="countIncome">0</strong></div><div class="pill"><span>지출 항목</span><strong id="countExpense">0</strong></div><div class="pill"><span>잔액 계정</span><strong id="countAccounts">0</strong></div></div><div class="panel" style="margin-top:17px;background:#f7faf7"><div class="caption">최종 남은 돈 계산식 / Final formula</div><strong id="comparison" style="font-size:18px;display:block;margin-top:9px">—</strong><p class="caption">공식: 은행·저축·현금 − 카드 총잔액. 생활비는 카드 잔액에 이미 포함되어 다시 차감하지 않습니다. 받을 돈은 별도 표시합니다.</p></div></div></div><div class="panel"><div class="row"><h2>기록된 기간</h2><button class="btn" onclick="setTab('budget')">예산 편집</button></div><div class="periodList" id="periodList"></div></div>
-<div class="panel" id="endOfDashboardTotal" style="border:2px solid #4f8d7b;background:#f4faf7">
-  <div class="eyebrow">FINAL HOUSEHOLD ESTIMATE</div>
-  <h2 style="margin:9px 0 16px">마지막 예상 합계 / Final Estimated Total</h2>
-  <div class="final-rows">
-    <div class="row"><span>이번 2주 종료 예상 순잔액 / Projected Ending Net</span><strong id="v20EndingNet">—</strong></div>
-    <div class="row"><span>받을 돈 / Receivables</span><strong id="v20Owed">—</strong></div>
-    <div class="row final-total"><span>받을 돈 포함 총 예상액 / Total Including Receivables</span><strong id="v20Grand" style="font-size:clamp(22px,3.5vw,32px)">—</strong></div>
+
+  <!-- ==================== MODAL: NEW 2-WEEK CYCLE ==================== -->
+  <div id="newCycleModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/40 backdrop-blur-[2px] p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-xl animate-slide-up">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-base font-bold text-slate-900">새 2주 시작 <span class="text-xs font-normal text-slate-400">· Start New 2 Weeks</span></h3>
+        <button data-close-modal="newCycleModal" class="p-1.5 rounded-full text-slate-400 hover:bg-slate-100">✕</button>
+      </div>
+      <p class="text-xs text-slate-600 mb-4 leading-relaxed">
+        현재 2주 기록은 <strong>지난 기록(History)</strong>에 보관되고, 새 예산으로 시작합니다.<br />
+        <span class="text-slate-400">Current cycle will be archived to History and a fresh 14-day cycle will begin.</span>
+      </p>
+      <form id="newCycleForm" class="space-y-4">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 mb-1">시작일 · Start Date</label>
+            <input type="date" id="newCycleStartInput" required class="w-full px-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-500 mb-1">예산 · Budget ($)</label>
+            <input type="number" id="newCycleBudgetInput" step="1" min="1" required class="w-full px-3 py-2.5 text-sm font-bold bg-slate-50 border border-slate-200 rounded-xl" />
+          </div>
+        </div>
+        <div class="flex gap-2">
+          <button type="button" data-close-modal="newCycleModal" class="flex-1 py-3 rounded-xl text-sm font-semibold text-slate-600 bg-slate-100">취소 · Cancel</button>
+          <button type="submit" class="flex-1 py-3 rounded-xl text-sm font-bold text-white bg-brand-600 hover:bg-brand-700">시작 · Start</button>
+        </div>
+      </form>
+    </div>
   </div>
-  <p class="caption" style="margin-top:12px">받을 돈은 아직 입금되지 않은 금액입니다. 실제 현금 이월액에는 포함되지 않고, HYSA도 별도로 표시됩니다. / Receivables are not cash yet and are excluded from the next period's cash opening.</p>
-</div></section>
-<section id="budget" class="tabhidden"><div class="notice">원본 Budget & Expense Sheet의 급여와 항목별 비용을 옮겼습니다. 원본의 음수 입력·환불·이월 등의 계산 규칙은 일부 다를 수 있어, 이 앱에서는 수입과 지출을 각각 양수로 관리합니다. 이 데이터는 원본 파일과 별도로 저장됩니다.</div><div class="twocol"><div class="panel"><div class="row"><h2>들어올 돈</h2><span class="sectiontotal" id="budgetIncomeTotal"></span></div><div class="list" id="incomeList"></div><button class="plus" onclick="addEntry('income')">+ 수입 추가</button></div><div class="panel"><div class="row"><h2>나갈 돈</h2><span class="sectiontotal" id="budgetExpenseTotal"></span></div><div class="list" id="expenseList"></div><button class="plus" onclick="addEntry('expense')">+ 지출 추가</button></div></div><div class="panel"><h2>이전 기간에서 이월 / Opening Balance</h2><div class="roll-grid"><div class="roll-item"><small>이전 남은 돈 / Previous Remaining</small><b id="budgetCarry">—</b></div><div class="roll-item"><small>이전 기간 받을 돈 / Prior Receivables</small><b id="budgetReceivable">—</b></div><div class="roll-item"><small>현금·체킹·저축 / Cash & Savings</small><b id="budgetOpeningCash">—</b></div><div class="roll-item"><small>다음 2주 이월액 / Carry Forward</small><b id="budgetProjected">—</b></div></div><p class="roll-note">실제 계좌와 카드 스냅샷이 있는 기간은 해당 금액으로 계산합니다. 스냅샷이 없는 미래 기간만 직전 추정액을 참고합니다. 받을 돈과 HYSA는 제외합니다.</p></div><div class="panel"><div class="row"><h2>이번 2주 예상 저축 가능액 / Estimated Savings This Period</h2><strong id="budgetNet" style="font-size:24px"></strong></div><p class="caption">예정 수입 − 예정 지출 · 변경 사항은 자동 저장됩니다.</p></div></section>
-<section id="spending" class="tabhidden"><div class="notice">2주 생활비 기본 예산은 $1,400입니다. 쇼핑, 외식, 장보기 등 실제 사용한 돈을 기록하세요. 예산 화면의 ‘Weekly Expense / 생활비 예산’과 중복 차감하지 않고 별도로 사용 내역을 추적합니다.<div style="margin-top:4px">Track purchases against your $1,400 biweekly allowance. Transactions do not get deducted twice from the main budget.</div></div><div class="panel"><div class="row"><h2>2주 생활비 / Biweekly Spending</h2><label>예산 / Allowance ($) <input class="field" type="number" min="0" step="0.01" id="spendingLimit" style="width:120px"></label></div><div class="summary"><div class="pill"><span>설정 예산 / Budget</span><strong id="spentBudget">—</strong></div><div class="pill"><span>사용한 돈 / Spent</span><strong id="spentTotal">—</strong></div><div class="pill"><span>남은 예산 / Remaining</span><strong id="spentLeft">—</strong></div></div><div style="background:#edf1ed;height:12px;border-radius:99px;overflow:hidden;margin-top:18px"><div id="spentBar" style="height:100%;background:#429889;width:0%"></div></div></div><div class="panel"><h2>새 지출 입력 / Add Transaction</h2><div class="spendform"><label>날짜 / Date<input class="field" type="date" id="spendDate"></label><label>사용처 / Description<input class="field" type="text" id="spendName" placeholder="예: Trader Joe's"></label><label>분류 / Category<select class="field" id="spendCategory"></select></label><label>금액 / Amount ($)<input class="field" type="number" min="0" step="0.01" id="spendAmount" placeholder="0.00"></label><button class="btn primary" id="addSpend">+ 지출 기록 / Save</button></div></div><div class="panel"><h2>생활비 카테고리 관리 / Manage Categories</h2><p class="caption">카테고리를 추가하고, 이름을 수정하거나 삭제할 수 있습니다. 이미 사용된 카테고리는 삭제하지 않고 이름만 변경할 수 있습니다.</p><div class="cat-controls" id="categoryManager"></div><div class="cat-controls" style="margin-top:13px"><input id="newCategory" class="field" placeholder="예: 커피 / Coffee" style="flex:1;min-width:160px"><button class="btn primary" id="addCategory">+ 추가 / Add</button></div></div><div class="panel"><div class="row"><h2>지출 내역 / Transactions</h2><strong id="spendCount"></strong></div><div class="tablewrap"><table class="billtable"><thead><tr><th>날짜 / Date</th><th>사용처 / Description</th><th>분류 / Category</th><th>금액 / Amount</th><th></th></tr></thead><tbody id="spendRows"></tbody></table></div><p id="spendCategorySummary" class="caption"></p></div><div class="panel"><h2>카테고리별 생활비 / Spending by Category</h2><div id="categoryChart" class="chart-bars"></div></div><div class="panel"><h2>최근 2주 생활비 추이 / Spending by Period</h2><div id="spendingTrend" class="chart-bars"></div><p class="caption">생활비는 카드 잔액에 포함되어 있으므로 최종 남은 돈에서 두 번 빼지 않습니다.</p></div></section><section id="actual" class="tabhidden"><div class="notice">계좌·저축·현금과 카드 잔액을 분리해서 입력하도록 바꿨습니다. 카드는 아래의 별도 목록에서 관리하고, 최종 남은 돈은 “은행·저축·현금 − 카드 총잔액”으로 계산됩니다. 생활비는 이미 카드에 포함되어 있으므로 다시 차감하지 않습니다. 받을 돈은 따로 보관합니다.</div><div class="metricgrid" id="assetMetrics"><div class="metric"><span>현금 · 체킹 · 일반 저축 / Cash, Checking & Savings</span><strong id="assetLiquid">—</strong></div><div class="metric"><span>받을 돈 / Receivables</span><strong id="assetReceivable">—</strong></div><div class="metric"><span>카드 잔액 / Credit Cards</span><strong id="assetDebt">—</strong></div><div class="metric"><span>2주 생활비 (참고) / Spending (tracking)</span><strong id="assetSpent">—</strong></div><div class="metric accent"><span>최종 남은 돈 / Final Remaining</span><strong id="assetNet">—</strong></div></div><div class="panel"><h2>내 은행 계좌 / Bank Account Balances</h2><p class="caption">선택한 2주 기간의 실제 은행 잔액을 입력하세요. 항목을 아직 기록하지 않았으면 빈칸으로 나타납니다. / Enter actual account balances for this biweekly period.</p><div class="bankgrid" id="bankGrid"></div><div class="row" style="margin-top:15px"><span>4개 계좌 합계 / Total of 4 accounts</span><strong id="bankTotal">—</strong></div></div><div class="panel"><div class="row"><h2>HYSA 별도 잔액 / Separate HYSA Balance</h2><strong id="separateHysaTotal">—</strong></div><p class="caption">HYSA는 여기에 한 번만 입력하세요. 현금·체킹·일반 저축 합계, 순잔액, 이월 계산에 포함하지 않습니다. / Enter your HYSA once here; it is displayed separately and excluded from cash-flow totals.</p><label class="bankitem">HYSA / High-Yield Savings Account<input class="field" id="hysaBalanceInput" type="number" min="0" step="0.01" placeholder="잔액 입력 / Enter HYSA balance"></label></div><div class="panel"><div class="row"><h2>현금 · 저축 / Cash & Savings</h2><strong id="actualSum" style="font-size:20px"></strong></div><p class="caption">Checking, 일반 Savings, Cash만 관리하세요. HYSA와 받을 돈은 별도 입력란에 있으며 합계에 포함되지 않습니다. / Only checking, ordinary savings, and cash are included here.</p><div class="accounthead"><span>계정 / 항목</span><span>유형</span><span>금액 ($)</span><span></span></div><div id="accountList"></div><button class="plus" onclick="addAccount()">+ 계정 추가 / Add account</button> <button class="plus" onclick="addDefaults()">+ 기본 항목 한 번에 추가 / Add defaults</button></div><div class="panel"><div class="row"><h2>받을 돈 / Money Owed to Us</h2><strong id="receivableTotal" style="font-size:20px">—</strong></div><p class="caption">Mom & Dad, Yejee 등 아직 받지 않은 금액을 별도로 기록합니다. 실제 입금 전에는 Checking·Savings 합계나 다음 이월액에 더하지 않습니다. / Record outstanding receivables separately; not counted as available cash.</p><div class="accounthead"><span>이름 / Owed by</span><span>유형 / Type</span><span>금액 / Amount</span><span></span></div><div id="receivableList"></div><button class="plus" onclick="addReceivable()">+ 받을 돈 추가 / Add receivable</button></div><div class="panel"><div class="row"><h2>카드 잔액 / Credit Card Balances</h2><strong id="cardTotal" style="font-size:20px">—</strong></div><p class="caption">카드별 잔액은 2주 예산과 별도로 여기에서 입력하세요. 각 카드에 현재 갚아야 할 잔액을 양수로 입력합니다.</p><div class="accounthead"><span>카드 이름 / Card</span><span>유형</span><span>금액 ($)</span><span></span></div><div id="cardList"></div><button class="plus" onclick="addCard()">+ 카드 추가 / Add card</button></div>
-<div class="panel"><h2>저축 이체 / Savings Transfers</h2><p class="caption">Checking ↔ HYSA · Savings 간 이체입니다. 두 계좌의 잔액을 함께 변경합니다. HYSA는 별도 표시이므로 Checking에서 HYSA로 이체하면 일반 현금 합계는 감소하지만 HYSA가 같은 금액만큼 늘어납니다. 이체 후 해당 계좌의 잔액을 직접 고치면 실제 잔액을 기준으로 확인하세요.</p><div class="transfer-form"><label>날짜 / Date<input class="field" id="transferDate" type="date"></label><label>보내는 계좌 / From<select class="field" id="transferFrom"></select></label><label>받는 계좌 / To<select class="field" id="transferTo"></select></label><label>금액 / Amount<input class="field" id="transferAmount" type="number" min="0.01" step="0.01" placeholder="0.00"></label><button class="btn primary" id="addTransfer">+ 이체 / Transfer</button></div><div id="transferList" style="margin-top:12px"></div></div><div class="panel"><div class="row"><h2>HYSA 입출금 메모</h2><button class="btn" onclick="addHysaTxn()">+ HYSA 입출금</button></div><p class="caption">HYSA 잔액은 위 전용 칸에 입력하세요. 아래는 입출금 메모이며 합계에 중복 반영되지 않습니다.</p><div id="hysaTxns"></div><strong id="hysaTxnTotal"></strong></div><div class="twocol"><div class="panel"><h2>기록된 수입 (참고)</h2><div id="actualIncome"></div></div><div class="panel"><h2>기록된 지출 (참고)</h2><div id="actualExpenses"></div></div></div><div class="panel"><div class="row"><h2>실제 기록 메모</h2></div><input class="field" id="actualNote" placeholder="예: 카드 대금 결제 전 잔액, 저축 이체 등" style="width:100%"></div></section>
-<section id="bills" class="tabhidden"><div class="notice">한 번 등록한 청구서는 납부일에 따라 미래의 2주 예산에 자동 연결됩니다. 금액·듀데이트·항목을 수정하면 아직 시작하지 않은 기간에도 바로 반영됩니다. 기존 엑셀에서 가져온 동일 이름의 미래 지출은 중복 계산하지 않습니다. 월말(29–31일)은 해당 월의 마지막 날에 납부하도록 처리합니다.</div><div class="panel"><div class="row"><h2>매달 나가는 돈 / Monthly Recurring Bills</h2><button class="btn primary" onclick="addBill()">+ 고정비 등록</button></div><div class="tablewrap"><table class="billtable"><thead><tr><th>항목 / Bill</th><th>월 금액 / Amount ($)</th><th>납부일 / Due Day</th><th>시작일 / Effective</th><th>사용 / Active</th><th></th></tr></thead><tbody id="billRows"></tbody></table></div><p class="caption" id="billTotal"></p></div><div class="panel"><h2>선택한 2주 기간에 자동 연결되는 청구서</h2><div id="upcomingBills"></div><p class="caption">예산 화면에서는 청구서가 ‘자동 고정비’로 표시됩니다. 중복 방지를 위해 청구서 항목은 여기에서 수정하세요.</p></div></section>
-<section id="settings" class="tabhidden"><div class="panel"><h2>데이터 백업 · 복원</h2><p class="muted">Google 로그인 후 비공개 클라우드에 자동 저장됩니다. 중요한 기록은 JSON으로도 가끔 백업하세요 / Signed-in records sync across devices. Keep occasional JSON backups.</p><div class="settingsline"><button class="btn primary" id="exportBtn">↓ 전체 기록 JSON 백업</button><button class="btn" id="csvBtn">↓ 예산 CSV 내보내기</button><label class="btn">↑ JSON 백업 복원<input type="file" id="importFile" accept=".json,application/json" hidden></label></div><div class="notice">중요 / Privacy: 이 웹사이트 코드는 개인 기록을 포함하지 않습니다. JSON 백업은 절대 공개 GitHub에 올리지 마세요. 로그인한 본인만 Firestore 기록에 접근하도록 보안 규칙을 설정해야 합니다.</div></div><div class="panel"><h2>기록 관리</h2><p class="muted" id="recordCount"></p><button class="btn danger" id="deletePeriod">선택 기간 삭제</button><hr style="border:0;border-top:1px solid #e8efe8;margin:22px 0"><button class="btn danger" id="resetBtn">처음 가져온 엑셀 데이터로 초기화</button></div></section><footer class="foot">Household Ledger · Private cloud edition · 금액 단위 USD ($)</footer></main></div><script>
-const INITIAL={"budget":[{"id":"2026-11-05","start":"2026-11-05","end":"2026-11-18","entries":[]}],"actual":[],"bills":[],"spending":{},"config":{"seededNov2026Bills":true,"seededNov2026AdditionalBills":true}};
-const KEY='private_household_ledger_v1';
-let store;try{store=JSON.parse(localStorage.getItem(KEY))}catch(e){};
-if(!store||!Array.isArray(store.budget)||!Array.isArray(store.actual))store=structuredClone(INITIAL);
-if(!Array.isArray(store.bills))store.bills=[];
-if(!store.config)store.config={};
-if(!store.cardActivity)store.cardActivity={};
-if(!store.spending||typeof store.spending!=='object')store.spending={};
 
-normalizeBudgetPeriods(store);
-for(const a of store.actual){if(!Array.isArray(a.hysaTransactions))a.hysaTransactions=[];for(const ac of a.accounts||[])if(!ac.kind)ac.kind=guessKind(ac.name)}
-function guessKind(name){let n=String(name||'').toLowerCase();if(/mom|dad|yiejee|받을|receiv/.test(n))return 'receivable';if(/unlimited|sapphire|freedom|apple card|amazon|skypass|credit|visa|master|arlo/.test(n))return 'card';if(/hysa|saving|savings|bank|checking|apple|cash|현금|저축/.test(n))return 'cash';return 'other'}
-const KIND_OPTIONS=[['cash','은행·저축·현금 / Cash & Savings'],['receivable','받을 돈 / Receivable'],['card','카드 빚 / Credit Card'],['other','기타 자산 / Other']];
-const BANKS=['Chase Edgar Checking','Chase Yiewon Checking','Logic Savings','Chase Savings'];
-function addMissingBanks(a){for(const name of BANKS){if(!a.accounts.some(x=>x.name.toLowerCase()===name.toLowerCase()))a.accounts.push({name,kind:'cash',amount:0,unrecorded:true})}}
-function getSpending(p){if(!store.spending[p.id])store.spending[p.id]={limit:1400,transactions:[]};return store.spending[p.id]}
-const DEFAULT_SPEND_CATS={Groceries:'장보기 / Groceries',Dining:'외식 / Dining',Shopping:'쇼핑 / Shopping',Kids:'아이들 / Kids',Transport:'교통 / Transport',Other:'기타 / Other'};
-if(!store.config.spendCategories)store.config.spendCategories={...DEFAULT_SPEND_CATS};
-const SPEND_CATS=store.config.spendCategories;
-function categoryOptions(selectedValue){return Object.entries(SPEND_CATS).map(([k,label])=>`<option value="${escapeHtml(k)}" ${selectedValue===k?'selected':''}>${escapeHtml(label)}</option>`).join('')}
-function syncCategoryMap(){const cats={...(store.config.spendCategories||DEFAULT_SPEND_CATS)};store.config.spendCategories={...cats};for(const key of Object.keys(SPEND_CATS))delete SPEND_CATS[key];Object.assign(SPEND_CATS,cats)}
-function safeCategoryId(){return 'cat_'+uid().replace(/[^a-zA-Z0-9_]/g,'_')}
+  <!-- ==================== MODAL: CATEGORY EDITOR ==================== -->
+  <div id="categoryModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/40 backdrop-blur-[2px] p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-xl animate-slide-up max-h-[85vh] flex flex-col">
+      <div class="flex items-center justify-between mb-4 shrink-0">
+        <h3 class="text-base font-bold text-slate-900">카테고리 편집 <span class="text-xs font-normal text-slate-400">· Edit Categories</span></h3>
+        <button data-close-modal="categoryModal" class="p-1.5 rounded-full text-slate-400 hover:bg-slate-100">✕</button>
+      </div>
 
+      <form id="categoryForm" class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80 mb-4 shrink-0 space-y-2.5">
+        <input type="hidden" id="editCatId" />
+        <div class="flex gap-2">
+          <input type="text" id="catEmoji" maxlength="2" value="🏷️" title="Emoji"
+            class="w-12 text-center text-lg bg-white border border-slate-200 rounded-xl py-2" />
+          <input type="text" id="catName" maxlength="28" placeholder="이름 · Name" required
+            class="flex-1 px-3 py-2 text-sm bg-white border border-slate-200 rounded-xl" />
+          <input type="number" id="catTarget" min="0" step="1" placeholder="목표 $" title="Optional Target ($)"
+            class="w-24 px-2.5 py-2 text-sm bg-white border border-slate-200 rounded-xl" />
+        </div>
+        <div class="flex justify-end gap-2">
+          <button type="button" id="cancelCatEditBtn" class="hidden px-3 py-1.5 text-xs font-semibold text-slate-500">취소 · Cancel</button>
+          <button type="submit" id="saveCatBtn" class="px-4 py-1.5 rounded-xl text-xs font-bold text-white bg-brand-600 hover:bg-brand-700">추가 · Add</button>
+        </div>
+      </form>
 
-let selected=localStorage.getItem(KEY+'_selected')||'2026-10-23';let tab='dashboard';const el=id=>document.getElementById(id);const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2}).format(Number(n)||0);
-const uid=()=>String(Date.now())+'-'+Math.random().toString(36).slice(2,8);
-const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function save(){normalizeBudgetPeriods(store);localStorage.setItem(KEY,JSON.stringify(store));window.queueCloudSave?.(store);render()};
-function sorted(){return [...store.budget].sort((a,b)=>a.start.localeCompare(b.start))};
-function current(){return store.budget.find(x=>x.id===selected)||sorted().at(-1)};
-function actualFor(p){return store.actual.find(x=>x.start===p.start)||null};
-function ensureActual(){let p=current();let a=actualFor(p);if(!a){let prior=store.actual.filter(x=>x.start<p.start).sort((a,b)=>b.start.localeCompare(a.start))[0];a={start:p.start,end:p.end,accounts:prior?prior.accounts.map(x=>({...x})):[],income:[],expenses:[],note:'',hysaTransactions:[]};addMissingBanks(a);store.actual.push(a)}return a};
-// An imported spreadsheet contained a 378-day biweekly period (2026-12-18 → 2027-12-31).
-// Normalize ONLY periods longer than 14 days, preserving all budget entries and their IDs.
-function normalizeBudgetPeriods(data){let changed=false;for(const p of data?.budget||[]){if(!/^\d{4}-\d{2}-\d{2}$/.test(p.start||''))continue;const start=new Date(p.start+'T12:00:00');const end=new Date((p.end||'')+'T12:00:00');if(Number.isNaN(+start))continue;const delta=Number.isNaN(+end)?Infinity:Math.round((end-start)/86400000);if(delta>13||delta<0){const fixed=new Date(start);fixed.setDate(fixed.getDate()+13);p.end=isoDate(fixed);changed=true;}}return changed}
-function periodEnd(p){const start=localDate(p.start),end=localDate(p.end);if(Number.isNaN(+end)||Math.round((end-start)/86400000)>13||end<start){const fixed=new Date(start);fixed.setDate(fixed.getDate()+13);return isoDate(fixed)}return p.end}
-function localDate(iso){return new Date(iso+'T12:00:00')}
-function isoDate(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
-function scheduledBills(p){const found=[],seen=new Set();const begin=localDate(p.start),end=localDate(periodEnd(p));for(const bill of store.bills){if(!bill.active||!bill.name)continue;let ym=new Date(begin.getFullYear(),begin.getMonth(),1,12);while(ym<=end){const day=Math.min(Number(bill.day)||1,new Date(ym.getFullYear(),ym.getMonth()+1,0).getDate());const due=isoDate(new Date(ym.getFullYear(),ym.getMonth(),day,12));if(due>=p.start&&due<=periodEnd(p)&&due>=(bill.effective||'0000-01-01')){const key=String(bill.name).trim().toLowerCase()+'|'+due;if(!seen.has(key)){found.push({...bill,due});seen.add(key)}}ym.setMonth(ym.getMonth()+1)} }return found}
-function isSuperseded(e,p){return e.type==='expense'&&store.bills.some(b=>b.active&&b.name&&e.name.trim().toLowerCase()===b.name.trim().toLowerCase()&&p.start>=(b.effective||'9999-12-31'))}
-function visibleEntries(p){return p.entries.filter(e=>!isSuperseded(e,p))}
-function sums(p){let inc=visibleEntries(p).filter(e=>e.type==='income').reduce((a,e)=>a+(+e.amount||0),0);let out=visibleEntries(p).filter(e=>e.type==='expense').reduce((a,e)=>a+(+e.amount||0),0)+scheduledBills(p).reduce((a,b)=>a+(+b.amount||0),0);return {inc,out,left:inc-out}}
-function spentAmount(p){return (getSpending(p).transactions||[]).reduce((sum,x)=>sum+(Number(x.amount)||0),0)}
-function accountTotals(a){let r={cash:0,receivable:0,card:0,other:0};for(let x of a?.accounts||[]){if(x.unrecorded||isHysaAccount(x))continue;r[x.kind||guessKind(x.name)]=(r[x.kind||guessKind(x.name)]||0)+(Number(x.amount)||0)}return {...r,net:r.cash-r.card,worth:r.cash+r.other+r.receivable-r.card}};
-function finalRemaining(p,a){let totals=accountTotals(a),spent=spentAmount(p);return {cash:totals.cash,receivable:totals.receivable,card:totals.card,spent,final:totals.cash-totals.card}}
-function isHysaAccount(x){return /\bHYSA\b|high[- ]yield/i.test(String(x?.name||''))}
-function currentHysa(a){const matches=(a?.accounts||[]).filter(x=>!x.unrecorded&&isHysaAccount(x));return matches.length?matches.reduce((sum,x)=>sum+(Number(x.amount)||0),0):null}
-// Card balances roll forward as liabilities: prior balance + new charges - payments.
-// Cash payments reduce cash and outstanding card debt together; they do NOT create a new loss.
-function cardActivity(p){return store.cardActivity?.[p.id]||{};}
-function activityTotals(p){const rows=Object.values(cardActivity(p));return {charges:rows.reduce((t,r)=>t+(Number(r.charges)||0),0),payments:rows.reduce((t,r)=>t+(Number(r.payments)||0),0)};}
-// A budget expense may be cash (default), card charge, or payment of an old card bill.
-function expenseSplit(p){let cash=0,card=0,payments=0;
-  for(const e of visibleEntries(p).filter(e=>e.type==='expense')){let n=Number(e.amount)||0;if(e.paymentMethod==='card')card+=n;else if(e.paymentMethod==='card_payment')payments+=n;else cash+=n;}
-  for(const b of scheduledBills(p)){let n=Number(b.amount)||0;if(b.paymentMethod==='card')card+=n;else if(b.paymentMethod==='card_payment')payments+=n;else cash+=n;}
-  return {cash,card,payments};
-}
-// Each snapshot is a starting-point balance. Future periods without snapshots inherit BOTH cash and card debt.
-// Payments alter cash and debt equally, so they never cause card debt to be subtracted twice.
-// V19: Snapshot-only card accounting. Each period's card balances are complete,
-// and no separate charge or payment transactions are added to those snapshots.
-// Future periods without their own snapshot inherit the latest card liability as a
-// reference; a new card snapshot replaces that inherited balance.
-function forecastBalances(p,visited=new Set()){
-  if(!p||visited.has(p.id))return null;visited.add(p.id);
-  const snapshot=actualFor(p),summary=sums(p);
-  let base;
-  if(snapshot){const a=accountTotals(snapshot);base={cash:a.cash,card:a.card};}
-  else {
-    const previous=sorted().filter(q=>q.start<p.start&&periodEnd(q)<p.start).at(-1);
-    base=previous?forecastBalances(previous,new Set(visited)):null;
-    const manual=store.config?.openingOverrides?.[p.id];
-    if(manual!==undefined&&manual!==null&&manual!=='')base={cash:Number(manual)||0,card:0};
-  }
-  if(!base)return null;
-  return {cash:base.cash+summary.inc-summary.out,card:base.card,baseCash:base.cash,baseCard:base.card};
-}
-function cashForecast(p,visited=new Set()){const b=forecastBalances(p,visited);return b?b.cash-b.card:null;}
-function priorCarry(p,visited=new Set()){
-  const prior=sorted().filter(q=>q.start<p.start&&periodEnd(q)<p.start).at(-1);
-  if(!prior)return null;
-  const amount=cashForecast(prior,new Set(visited));
-  const actual=actualFor(prior),breakdown=accountTotals(actual);
-  return {prior,final:amount,missing:amount===null,cash:actual?breakdown.cash:null,receivable:actual?breakdown.receivable:null};
-}
-function openingAmount(p,visited=new Set()){
-  const saved=store.config?.openingOverrides?.[p.id];
-  if(saved!==undefined&&saved!==null&&saved!=='')return Number(saved);
-  const prior=priorCarry(p,visited);
-  return prior&&!prior.missing?prior.final:null;
-}
-function renderCarry(p,s){
-  const c=priorCarry(p),opening=openingAmount(p),forecast=cashForecast(p);
-  const set=(id,v)=>el(id).textContent=v;
-  const saved=store.config?.openingOverrides?.[p.id];
-  el('openingOverride').value=saved===undefined||saved===null?'':saved;
-  set('carryDate',c?`${c.prior.start} ~ ${periodEnd(c.prior)}`:'이전 기간 없음 / No prior period');
-  for(const id of ['carryNet','budgetCarry'])set(id,opening===null?'미기록 / N/A':money(opening));
-  for(const id of ['carryReceivable','budgetReceivable'])set(id,c?.receivable===null||c?.receivable===undefined?'미기록 / N/A':money(c.receivable));
-  for(const id of ['carryCash','budgetOpeningCash'])set(id,c?.cash===null||c?.cash===undefined?'미기록 / N/A':money(c.cash));
-  for(const id of ['carryProjected','budgetProjected'])set(id,forecast===null?'미기록 / N/A':money(forecast));
-  set('carryNote',saved!==undefined&&saved!==null?'수동 이월액이 지정되어 있습니다. 실제 계좌 스냅샷이 있는 기간은 그 스냅샷 기준으로 계산하며, 다음 기간에는 이 기간 최종 예상액만 이월합니다.':'계좌·카드의 스냅샷이 입력된 기간은 그 잔액을 기준으로 계산합니다. 새 기간에는 카드값을 지출로 재차 입력하지 마세요.');
-}
+      <div id="categoryEditorList" class="overflow-y-auto space-y-2 flex-1 pr-1">
+        <!-- Dynamically rendered -->
+      </div>
+    </div>
+  </div>
 
+  <!-- ==================== MODAL: SETTINGS & BACKUP ==================== -->
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-slate-900/40 backdrop-blur-[2px] p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-6 shadow-xl animate-slide-up">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base font-bold text-slate-900">설정 <span class="text-xs font-normal text-slate-400">· Settings</span></h3>
+        <button data-close-modal="settingsModal" class="p-1.5 rounded-full text-slate-400 hover:bg-slate-100">✕</button>
+      </div>
 
-// V18: Budget and snapshot remain separate; no cumulative planned-savings carry.
-// The projected ending net uses current actual cash less cards plus this period's
-// planned net change. The plan must exclude transactions already in snapshots.
-function renderOriginalSheets(period,actual) {
-  const s=sums(period), totals=accountTotals(actual),hysa=currentHysa(actual);
-  const set=(id,value)=>{const node=el(id);if(node)node.textContent=value===null?'미기록 / N/A':money(value)};
-  const net=actual?totals.cash-totals.card:null;
-  set('v17Income',s.inc);set('v17Expenses',-s.out);set('v17Savings',s.left);
-  set('v18CurrentNet',net);set('v18ProjectedNet',net===null?null:net+s.left);
-  const projected=el('v18ProjectedNet');if(projected) projected.style.color=net!==null&&net+s.left<0?'#bb504a':'#1d7568';
-  set('v17Cash',actual?totals.cash:null);set('v17Cards',actual?-totals.card:null);
-  set('v17ActualNet',net);
-  set('v17Receivables',actual?totals.receivable:null);set('v17Hysa',hysa);
-  const projectedEnding=net===null?null:net+s.left;
-  const grandTotal=projectedEnding===null?null:projectedEnding+totals.receivable;
-  set('v21LeftReceivables',actual?totals.receivable:null);
-  set('v21LeftFinal',grandTotal);
-  set('v17WithReceivables',grandTotal);
-  const leftFinal=el('v21LeftFinal');if(leftFinal)leftFinal.style.color=grandTotal!==null&&grandTotal<0?'#bb504a':'#1d7568';
-  const spend=getSpending(period),spent=spentAmount(period),limit=Number(spend.limit??1400)||0;
-  set('v17SpendLimit',limit);set('v17Spent',spent);set('v17SpendLeft',limit-spent);
-}
+      <form id="settingsForm" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 mb-1">2주 예산 · Biweekly Budget ($)</label>
+          <input type="number" id="settingBudget" step="1" min="1" required
+            class="w-full px-3.5 py-2.5 text-base font-bold bg-slate-50 border border-slate-200 rounded-xl" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 mb-1">현재 주기 시작일 · Start Date (14 days)</label>
+          <input type="date" id="settingStartDate" required
+            class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl" />
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl text-sm font-bold text-white bg-brand-600 hover:bg-brand-700">
+          저장 · Save Settings
+        </button>
+      </form>
 
-function setTab(t){tab=t;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));['dashboard','budget','spending','actual','bills','settings'].forEach(s=>el(s).classList.toggle('tabhidden',s!==t));el('pageTitle').textContent={dashboard:'우리집 재무 현황 / Dashboard',budget:'2주 예산 / Biweekly Budget',spending:'2주 생활비 / Spending Tracker',actual:'실제 계좌 잔액 / Account Balances',bills:'월별 고정비 / Monthly Bills',settings:'데이터 관리 / Settings'}[t];render()};window.setTab=setTab;
-function render(){syncCategoryMap();let p=current();if(!p)return;selected=p.id;localStorage.setItem(KEY+'_selected',selected);let all=sorted().reverse();el('periodSelect').innerHTML=all.map(q=>`<option value="${escapeHtml(q.id)}" ${q.id===p.id?'selected':''}>${q.start} ~ ${periodEnd(q)}</option>`).join('');let s=sums(p),a=actualFor(p),totals=accountTotals(a),breakdown=finalRemaining(p,a),spent=breakdown.spent;renderCarry(p,s);renderOriginalSheets(p,a);const prior=priorCarry(p);const opening=openingAmount(p);const projected=cashForecast(p);const actualNet=a?breakdown.final:null;
-const projectedCarry=cashForecast(p);
-const combinedForecast=projectedCarry===null||!a?null:projectedCarry+breakdown.receivable;
-const combinedValues=[['combinedCash',a?breakdown.cash:null],['combinedIncome',s.inc],['combinedExpenses',-s.out],['combinedCards',a?-breakdown.card:null],['combinedReceivables',a?breakdown.receivable:null],['combinedCarry',projectedCarry],['combinedForecast',projectedCarry],['combinedResult',combinedForecast],['v20EndingNet',projectedCarry],['v20Owed',a?breakdown.receivable:null],['v20Grand',combinedForecast],['snapshotWithReceivables',a?breakdown.final+breakdown.receivable:null]];
-for(const [id,value] of combinedValues)el(id).textContent=value===null?'미기록 / N/A':money(value);
-el('combinedForecast').classList.toggle('negative',projectedCarry!==null&&projectedCarry<0);el('v20Grand').style.color=combinedForecast!==null&&combinedForecast<0?'#b94c4b':'#1d7568';
+      <div class="mt-5 pt-4 border-t border-slate-100 space-y-2">
+        <div class="text-xs font-bold text-slate-700">백업 및 복원 · Backup & Restore</div>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="exportJsonBtn" type="button" class="py-2.5 px-3 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+            ↓ JSON 백업
+          </button>
+          <label class="py-2.5 px-3 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition text-center cursor-pointer">
+            ↑ JSON 복원
+            <input type="file" id="importJsonInput" accept=".json,application/json" class="hidden" />
+          </label>
+        </div>
+        <button id="reimportLegacyBtn" type="button"
+          class="w-full mt-2 py-2.5 px-3 rounded-xl text-xs font-bold bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-100 transition">
+          ↻ 기존 가계부 기록 다시 불러오기 · Re-import Legacy Records
+        </button>
+      </div>
+    </div>
+  </div>
 
-for(const [id,value] of [['reconOpening',opening],['reconBudgetChange',s.left],['reconProjected',projected],['reconActual',actualNet],['reconVariance',projected===null||actualNet===null?null:actualNet-projected]])el(id).textContent=value===null?'미기록 / N/A':money(value);
-const currentHysaBalance=currentHysa(a);const currentReceivables=a?breakdown.receivable:null;for(const [id,value] of [['cfOpening',opening],['cfClosing',projected],['cfReceivable',currentReceivables],['cfHysa',currentHysaBalance],['cfCash',a?breakdown.cash:null]])el(id).textContent=value===null?'미기록 / N/A':money(value);el('cfIncome').textContent=money(s.inc);el('cfExpense').textContent=money(s.out);el('mHysa').textContent=currentHysaBalance===null?'미기록':money(currentHysaBalance);el('mReceivable').textContent=a?money(breakdown.receivable):'미기록';
-el('mIncome').textContent=money(s.inc);el('mExpense').textContent=money(s.out);el('mActual').textContent=a?money(breakdown.cash):'미기록';el('mCardSpend').textContent=money(breakdown.card);el('mFinal').textContent=projectedCarry===null?'미기록':money(projectedCarry);el('mFinal').classList.toggle('negative',projectedCarry!==null&&projectedCarry<0);el('finalSummaryValue').textContent=a?money(breakdown.final):'미기록 / Not recorded';el('finalSummaryValue').classList.toggle('negative',breakdown.final<0);el('finalCash').textContent=a?money(breakdown.cash):'—';el('finalCards').textContent=a?money(breakdown.card):'—';el('finalSpent').textContent=money(breakdown.spent);el('finalResult').textContent=a?money(breakdown.final):'—';el('finalReceivable').textContent=a?money(breakdown.receivable):'—';el('countIncome').textContent=p.entries.filter(x=>x.type==='income').length;el('countExpense').textContent=visibleEntries(p).filter(x=>x.type==='expense').length+scheduledBills(p).length;el('countAccounts').textContent=a?a.accounts.length:0;el('comparison').textContent=a?`현금·저축 ${money(breakdown.cash)} − 카드 ${money(breakdown.card)} = ${money(breakdown.final)} (생활비 ${money(spent)} 카드에 포함, 별도 차감 없음) (받을 돈 ${money(breakdown.receivable)} 별도)`:'이 기간의 실제 잔액 기록이 없습니다';el('budgetIncomeTotal').textContent=money(s.inc);el('budgetExpenseTotal').textContent=money(s.out);el('budgetNet').textContent=money(s.left);el('budgetNet').style.color=s.left<0?'#b94c4b':'#207b6b';
-let recent=sorted().filter(x=>x.start<=p.start).slice(-10);let max=Math.max(1,...recent.flatMap(x=>[sums(x).inc,sums(x).out]));el('chart').innerHTML=recent.map(q=>{let ss=sums(q);return `<div class="barcol" title="${q.start}: 수입 ${money(ss.inc)}, 지출 ${money(ss.out)}"><div class="bars"><i style="height:${Math.max(1,ss.inc/max*100)}%;background:#429889"></i><i style="height:${Math.max(1,ss.out/max*100)}%;background:#e3ae79"></i></div><small>${q.start.slice(5)}</small></div>`}).join('');el('periodList').innerHTML=all.slice(0,14).map(q=>{let x=sums(q);return `<button class="perioditem ${q.id===p.id?'selected':''}" data-pick="${escapeHtml(q.id)}"><span>${q.start} — ${periodEnd(q)}</span><strong class="money" style="color:${x.left<0?'#b7554e':'#297e70'}">${money(x.left)}</strong></button>`}).join('');renderBudget(p);renderActual(a);renderBills(p);renderSpending(p);el('recordCount').textContent=`예산 기간 ${store.budget.length}개 · 실제 기록 기간 ${store.actual.length}개`}
-function renderBudget(p){for(let type of ['income','expense']){let arr=p.entries.map((e,i)=>({e,i})).filter(x=>x.e.type===type&&!isSuperseded(x.e,p));el(type+'List').innerHTML=arr.length?arr.map(({e,i})=>`<div class="entry"><input class="field" value="${escapeHtml(e.name)}" data-entry="${i}" data-field="name" aria-label="항목명"><input class="field money" type="number" step="0.01" value="${e.amount}" data-entry="${i}" data-field="amount" aria-label="금액"><select class="field" data-entry="${i}" data-field="type"><option ${e.type==='income'?'selected':''} value="income">수입</option><option ${e.type==='expense'?'selected':''} value="expense">지출</option></select><button class="remove" title="삭제" data-remove="${i}">×</button></div>`).join(''):'<div class="empty">아직 기록이 없어요</div>';if(type==='expense'){let bills=scheduledBills(p);el('expenseList').insertAdjacentHTML('beforeend',bills.map(b=>`<div class="autoentry row"><span><b>${escapeHtml(b.name)}</b><br><small>◷ ${b.due} 자동 고정비</small></span><strong>${money(b.amount)}</strong></div>`).join(''))}}}
-function getTransferAccounts(a){const arr=(a?.accounts||[]).filter(x=>(x.kind||guessKind(x.name))==='cash');if(!arr.some(x=>x.name==='HYSA'))arr.push({name:'HYSA'});return arr}
-function renderTransfers(a){const accounts=getTransferAccounts(a),options=accounts.map(x=>`<option value="${escapeHtml(x.name)}">${escapeHtml(x.name)}</option>`).join('');const from=el('transferFrom').value,to=el('transferTo').value;el('transferFrom').innerHTML=options;el('transferTo').innerHTML=options;if(accounts.some(x=>x.name===from))el('transferFrom').value=from;if(accounts.some(x=>x.name===to))el('transferTo').value=to;else if(accounts.some(x=>x.name==='HYSA'))el('transferTo').value='HYSA';const day=el('transferDate');if(!day.value||day.value<current().start||day.value>current().end)day.value=current().start;el('transferList').innerHTML=(a?.transfers||[]).map((t,i)=>`<div class="transfer-row row"><span>${escapeHtml(t.date)} · ${escapeHtml(t.from)} → ${escapeHtml(t.to)}</span><span><b>${money(t.amount)}</b> <button class="btn danger" data-transfer-remove="${i}">삭제 / Undo</button></span></div>`).join('')||'<p class="caption">아직 이체 기록이 없습니다 / No transfers yet.</p>'}
-function moveMoney(a,from,to,amount){function account(name){let x=a.accounts.find(z=>z.name===name&&(z.kind||guessKind(z.name))==='cash');if(!x){x={name,kind:'cash',amount:0,unrecorded:false};a.accounts.push(x)}return x}const debit=account(from),credit=account(to);debit.amount=(Number(debit.amount)||0)-amount;credit.amount=(Number(credit.amount)||0)+amount;debit.unrecorded=false;credit.unrecorded=false}
-function renderActual(a){
- renderBanks(a);renderTransfers(a);
- const r=accountTotals(a),calc=finalRemaining(current(),a);
- el('actualSum').textContent=a?money(r.cash):'미기록';const hysa=currentHysa(a);el('separateHysaTotal').textContent=hysa===null?'미기록 / N/A':money(hysa);el('hysaBalanceInput').value=hysa===null?'':hysa;
- el('receivableTotal').textContent=a?money(r.receivable):'미기록';
- el('cardTotal').textContent=a?money(r.card):'미기록';
- el('assetLiquid').textContent=a?money(r.cash):'미기록';
- el('assetReceivable').textContent=a?money(r.receivable):'미기록';
- el('assetDebt').textContent=a?money(r.card):'미기록';
- el('assetSpent').textContent=money(calc.spent);
- el('assetNet').textContent=a?money(calc.final):'미기록';
- const items=a?.accounts?.map((x,i)=>({x,i}))||[];
- const kind=x=>x.kind||guessKind(x.name);
- const accountRow=({x,i},type)=>`<div class="account"><input class="field" value="${escapeHtml(x.name)}" data-account="${i}" data-field="name" aria-label="Account name"><select class="field" data-account="${i}" data-field="kind" aria-label="Account type">${(type==='receivable'?[['receivable','받을 돈 / Receivable']]:type==='card'?[['card','카드 빚 / Credit Card']]:KIND_OPTIONS.filter(([v])=>v!=='card'&&v!=='receivable')).map(([v,label])=>`<option value="${v}" ${kind(x)===v?'selected':''}>${label}</option>`).join('')}</select><input class="field" type="number" step="0.01" value="${Number(x.amount)||0}" data-account="${i}" data-field="amount" aria-label="Amount"><button class="btn danger" data-account-remove="${i}" aria-label="Remove">×</button></div>`;
- const liquid=items.filter(({x})=>!['card','receivable'].includes(kind(x))&&!isHysaAccount(x));
- const owed=items.filter(({x})=>kind(x)==='receivable');
- const cards=items.filter(({x})=>kind(x)==='card');
- el('accountList').innerHTML=liquid.length?liquid.map(x=>accountRow(x,'cash')).join(''):'<div class="empty">은행·저축 계좌를 추가하세요 / Add a cash or savings account.</div>';
- el('receivableList').innerHTML=owed.length?owed.map(x=>accountRow(x,'receivable')).join(''):'<div class="empty">받을 돈 기록이 없습니다 / No receivables recorded.</div>';
- el('cardList').innerHTML=cards.length?cards.map(x=>accountRow(x,'card')).join(''):'<div class="empty">카드 잔액을 추가하세요 / Add credit card balances.</div>';
- for(let [id,key] of [['actualIncome','income'],['actualExpenses','expenses']])el(id).innerHTML=a&&a[key].length?a[key].map(x=>`<div class="row" style="padding:10px 0;border-bottom:1px solid #edf0ed"><span>${escapeHtml(x.name)}</span><b>${money(x.amount)}</b></div>`).join(''):'<div class="empty">참고 기록이 없습니다.</div>';
- el('actualNote').value=a?.note||'';
- const tx=a?.hysaTransactions||[];
- el('hysaTxns').innerHTML=tx.map((x,i)=>`<div class="hysarow"><input type="date" class="field" data-hysa="${i}" data-field="date" value="${escapeHtml(x.date||'')}"><input class="field" data-hysa="${i}" data-field="name" value="${escapeHtml(x.name||'')}" placeholder="내용"><input class="field" type="number" step="0.01" data-hysa="${i}" data-field="amount" value="${x.amount}" placeholder="+/−"><button class="btn danger" data-hysa-remove="${i}">×</button></div>`).join('');
- el('hysaTxnTotal').textContent=`이 기간 HYSA 입출금 합계: ${money(tx.reduce((sum,x)=>sum+(Number(x.amount)||0),0))}`;
-}
+  <!-- ==================== MODAL: GENERIC CONFIRM ==================== -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-[2px] p-4">
+    <div class="bg-white w-full max-w-xs rounded-3xl p-5 shadow-xl animate-slide-up">
+      <h3 id="confirmTitle" class="text-base font-bold text-slate-900 mb-1.5">확인 · Confirm</h3>
+      <p id="confirmMessage" class="text-xs sm:text-sm text-slate-600 mb-5 leading-relaxed whitespace-pre-line"></p>
+      <div class="flex gap-2">
+        <button id="confirmCancelBtn" type="button" class="flex-1 py-2.5 rounded-xl text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200">취소 · Cancel</button>
+        <button id="confirmOkBtn" type="button" class="flex-1 py-2.5 rounded-xl text-xs font-bold text-white bg-rose-600 hover:bg-rose-700">삭제 · Delete</button>
+      </div>
+    </div>
+  </div>
 
-function renderSpending(p){const v=getSpending(p),tx=v.transactions||[];let priorCategory=el('spendCategory').value;el('spendCategory').innerHTML=categoryOptions(priorCategory);el('categoryManager').innerHTML=Object.entries(SPEND_CATS).map(([k,label])=>`<span class="cat-tag">${escapeHtml(label)} <button class="btn" style="padding:3px 5px" data-cat-edit="${escapeHtml(k)}">✎</button> <button class="btn danger" style="padding:3px 5px" data-cat-delete="${escapeHtml(k)}">×</button></span>`).join('');el('spendingLimit').value=v.limit??1400;el('spendDate').value=el('spendDate').value>=p.start&&el('spendDate').value<=p.end?el('spendDate').value:p.start;const spent=tx.reduce((n,x)=>n+(Number(x.amount)||0),0),left=(Number(v.limit)||0)-spent;el('spentBudget').textContent=money(v.limit);el('spentTotal').textContent=money(spent);el('spentLeft').textContent=money(left);el('spentLeft').style.color=left<0?'#b94c4b':'#207b6b';el('spentBar').style.width=Math.min(100,spent/Math.max(1,Number(v.limit))*100)+'%';el('spentBar').style.background=left<0?'#cb5555':'#429889';el('spendCount').textContent=tx.length+'건 / transactions';el('spendRows').innerHTML=tx.length?tx.map((x,i)=>`<tr><td><input type="date" class="field" data-spend="${i}" data-field="date" value="${escapeHtml(x.date)}"></td><td><input class="field" data-spend="${i}" data-field="name" value="${escapeHtml(x.name)}"></td><td><select class="field" data-spend="${i}" data-field="category">${categoryOptions(x.category)}</select></td><td><input type="number" min="0" step="0.01" class="field" data-spend="${i}" data-field="amount" value="${x.amount}"></td><td><button class="btn danger" data-spend-remove="${i}">×</button></td></tr>`).join(''):'<tr><td colspan="5" class="empty">지출 기록이 없습니다 / No transactions yet</td></tr>';const by={};for(const x of tx)by[x.category]=(by[x.category]||0)+(Number(x.amount)||0);el('spendCategorySummary').textContent=Object.entries(by).map(([k,v])=>`${SPEND_CATS[k]||k}: ${money(v)}`).join(' · ');
-const catData=Object.entries(by).sort((a,b)=>b[1]-a[1]);const catMax=Math.max(1,...catData.map(x=>x[1]));el('categoryChart').innerHTML=catData.length?catData.map(([k,v])=>`<div class="chart-line"><span>${escapeHtml(SPEND_CATS[k]||k)}</span><div class="chart-track"><div class="chart-fill" style="width:${Math.max(1,100*v/catMax)}%"></div></div><b>${money(v)}</b></div>`).join(''):'<p class="caption">지출을 입력하면 카테고리별 그래프가 표시됩니다.</p>';
-const periods=sorted().filter(q=>q.start<=p.start).slice(-8).map(q=>({label:q.start.slice(5),value:(store.spending[q.id]?.transactions||[]).reduce((sum,x)=>sum+(Number(x.amount)||0),0)}));const highest=Math.max(1,...periods.map(x=>x.value));el('spendingTrend').innerHTML=periods.map(x=>`<div class="chart-line"><span>${x.label}</span><div class="chart-track"><div class="chart-fill" style="width:${x.value?Math.max(1,100*x.value/highest):0}%"></div></div><b>${money(x.value)}</b></div>`).join('');}
-function renderBanks(a){el('bankGrid').innerHTML=BANKS.map(name=>{const found=a?.accounts?.find(x=>x.name.toLowerCase()===name.toLowerCase());return `<label class="bankitem"><span>${escapeHtml(name)}</span><input class="field" type="number" step="0.01" data-bank="${escapeHtml(name)}" value="${found&&!found.unrecorded?found.amount:''}" placeholder="잔액 입력 / Enter balance"></label>`}).join('');el('bankTotal').textContent=money((a?.accounts||[]).filter(x=>BANKS.some(n=>n.toLowerCase()===x.name.toLowerCase())&&!x.unrecorded).reduce((sum,x)=>sum+(Number(x.amount)||0),0))}
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-lg text-center max-w-[90vw]">
+    저장됨 · Saved
+  </div>
 
-function renderBills(p){let bills=store.bills;el('billRows').innerHTML=bills.map((b,i)=>`<tr><td><input class="field" data-bill="${i}" data-field="name" value="${escapeHtml(b.name)}" placeholder="예: Mortgage"></td><td><input class="field" type="number" min="0" step="0.01" data-bill="${i}" data-field="amount" value="${b.amount}"></td><td><select class="field" data-bill="${i}" data-field="day">${Array.from({length:31},(_,k)=>`<option value="${k+1}" ${Number(b.day)===k+1?'selected':''}>${k+1}일</option>`).join('')}</select></td><td><input class="field" type="date" data-bill="${i}" data-field="effective" value="${escapeHtml(b.effective||'')}"></td><td><input type="checkbox" data-bill="${i}" data-field="active" ${b.active?'checked':''} aria-label="자동 적용 여부"></td><td><button class="btn danger" data-bill-remove="${i}">×</button></td></tr>`).join('')||'<tr><td colspan="6" class="empty">고정비를 등록하면 앞으로의 2주 기간에 자동 연결됩니다.</td></tr>';el('billTotal').textContent=`활성화된 월별 고정비 합계: ${money(bills.filter(x=>x.active).reduce((s,b)=>s+(Number(b.amount)||0),0))}`;let upcoming=scheduledBills(p);el('upcomingBills').innerHTML=upcoming.length?upcoming.map(b=>`<div class="autoentry row"><span>${escapeHtml(b.name)} · <small>${b.due}</small></span><strong>${money(b.amount)}</strong></div>`).join(''):'<div class="empty">선택한 2주 기간에 예정된 자동 고정비가 없어요.</div>'}
-function addBill(){store.bills.push({id:uid(),name:'새 고정비',amount:0,day:1,effective:isoDate(new Date()),active:true});save();setTab('bills')};window.addBill=addBill;
-function addDefaults(){let a=ensureActual();const defs=[['Saving','cash'],['Cash','cash'],['Mom&Dad','receivable'],['Yiejee','receivable'],['YJ-2026','receivable'],['Apple','cash'],['Chase Edgar Checking','cash'],['Chase Yiewon Checking','cash'],['Logic Savings','cash'],['Chase Savings','cash'],['Unlimited','card'],['Sapphire','card'],['Freedom','card'],['Apple Card','card'],['Amazon','card'],['Freedom Unlimited','card'],['Skypass Visa','card']];let n=0;for(let [name,kind] of defs){if(!a.accounts.some(x=>x.name.trim().toLowerCase()===name.toLowerCase())){a.accounts.push({name,kind,amount:0});n++}}save();alert(n?n+'개 항목이 추가되었습니다. 잔액을 입력해주세요.':'기본 항목이 이미 있습니다.')};window.addDefaults=addDefaults;
-function addHysaTxn(){let a=ensureActual();a.hysaTransactions.push({date:current().start,name:'',amount:0});save()};window.addHysaTxn=addHysaTxn;
-function addEntry(type){let p=current();p.entries.push({id:uid(),name:type==='income'?'새 수입':'새 지출',amount:0,type,category:type==='income'?'급여':'지출'});save()};window.addEntry=addEntry;
-function addAccount(){let a=ensureActual();a.accounts.push({name:'새 계정',kind:'cash',amount:0});save()};window.addAccount=addAccount;
-function addCard(){let a=ensureActual();a.accounts.push({name:'새 카드',kind:'card',amount:0});save()};window.addCard=addCard;
-function addReceivable(){let a=ensureActual();a.accounts.push({name:'받을 돈 / Receivable',kind:'receivable',amount:0});save()};window.addReceivable=addReceivable;
-document.addEventListener('change',e=>{let t=e.target;if(t.id==='periodSelect'){selected=t.value;render();return}if(t.id==='hysaBalanceInput'){let a=ensureActual(),matches=a.accounts.filter(isHysaAccount);if(t.value.trim()===''){for(const x of matches)x.unrecorded=true;}else{let x=matches[0];if(!x){x={name:'HYSA',kind:'cash',amount:0};a.accounts.push(x)}x.amount=Math.max(0,Number(t.value)||0);x.unrecorded=false;for(const dupe of matches.slice(1))dupe.unrecorded=true;}save();return}if(t.id==='openingOverride'){store.config=store.config||{};store.config.openingOverrides=store.config.openingOverrides||{};if(t.value.trim()==='')delete store.config.openingOverrides[current().id];else store.config.openingOverrides[current().id]=Number(t.value)||0;save();return}if(t.matches('[data-entry]')){let p=current(),idx=+t.dataset.entry;p.entries[idx][t.dataset.field]=t.dataset.field==='amount'?Math.max(0,Number(t.value)||0):t.value;save()}if(t.matches('[data-account]')){let a=ensureActual();a.accounts[+t.dataset.account][t.dataset.field]=t.dataset.field==='amount'?Number(t.value)||0:t.value;save()}if(t.matches('[data-bill]')){let b=store.bills[+t.dataset.bill];b[t.dataset.field]=t.dataset.field==='active'?t.checked:t.dataset.field==='amount'?Math.max(0,Number(t.value)||0):t.dataset.field==='day'?Number(t.value):t.value;save()}if(t.matches('[data-hysa]')){let h=ensureActual().hysaTransactions[+t.dataset.hysa];h[t.dataset.field]=t.dataset.field==='amount'?Number(t.value)||0:t.value;save()}if(t.id==='actualNote'){ensureActual().note=t.value;save()}
-if(t.id==='spendingLimit'){getSpending(current()).limit=Math.max(0,Number(t.value)||0);save()}
-if(t.matches('[data-spend]')){let x=getSpending(current()).transactions[+t.dataset.spend];x[t.dataset.field]=t.dataset.field==='amount'?Math.max(0,Number(t.value)||0):t.value;save()}
-if(t.matches('[data-bank]')){let a=ensureActual(),x=a.accounts.find(x=>x.name.toLowerCase()===t.dataset.bank.toLowerCase());if(!x){x={name:t.dataset.bank,kind:'cash',amount:0};a.accounts.push(x)}x.amount=Number(t.value)||0;x.unrecorded=t.value.trim()==='';x.kind='cash';save()}
-});
-document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.tab){setTab(b.dataset.tab);return}if(b.dataset.pick){selected=b.dataset.pick;render();return}if(b.dataset.remove!==undefined){current().entries.splice(+b.dataset.remove,1);save()}if(b.dataset.accountRemove!==undefined){ensureActual().accounts.splice(+b.dataset.accountRemove,1);save()}if(b.dataset.catEdit!==undefined){const key=b.dataset.catEdit;if(!SPEND_CATS[key])return;const name=prompt('카테고리 이름 수정 / Rename category',SPEND_CATS[key]);if(name&&name.trim()){SPEND_CATS[key]=name.trim();store.config.spendCategories={...SPEND_CATS};save()}}if(b.dataset.catDelete!==undefined){const key=b.dataset.catDelete;if(!SPEND_CATS[key])return;const inUse=Object.values(store.spending||{}).some(v=>(v.transactions||[]).some(t=>t.category===key));if(inUse)return alert('기존 지출에서 사용 중인 카테고리는 삭제할 수 없습니다. 이름을 변경하세요.');if(!confirm('카테고리를 삭제할까요? / Delete category?'))return;delete SPEND_CATS[key];store.config.spendCategories={...SPEND_CATS};save()}if(b.dataset.transferRemove!==undefined){const a=ensureActual(),idx=+b.dataset.transferRemove,t=a.transfers?.[idx];if(!t)return;if(confirm('이체를 취소하고 두 계좌 잔액을 되돌릴까요?')){moveMoney(a,t.to,t.from,Number(t.amount)||0);a.transfers.splice(idx,1);save()}}if(b.dataset.billRemove!==undefined){if(confirm('이 고정비를 삭제할까요? 미래 예산에서도 삭제됩니다.')){store.bills.splice(+b.dataset.billRemove,1);save()}}if(b.dataset.spendRemove!==undefined){getSpending(current()).transactions.splice(+b.dataset.spendRemove,1);save()}if(b.dataset.hysaRemove!==undefined){ensureActual().hysaTransactions.splice(+b.dataset.hysaRemove,1);save()}});
-el('addCategory').onclick=()=>{const name=el('newCategory').value.trim();if(!name)return alert('카테고리 이름을 입력하세요 / Enter category name.');if(Object.values(SPEND_CATS).includes(name))return alert('같은 이름의 카테고리가 있습니다.');SPEND_CATS[safeCategoryId()]=name;store.config.spendCategories={...SPEND_CATS};el('newCategory').value='';save()};
-el('addTransfer').onclick=()=>{const a=ensureActual(),from=el('transferFrom').value,to=el('transferTo').value,amount=Number(el('transferAmount').value),date=el('transferDate').value;if(!from||!to||from===to)return alert('서로 다른 출금/입금 계좌를 선택하세요.');if(!Number.isFinite(amount)||amount<=0)return alert('이체 금액을 입력하세요.');if(date<current().start||date>current().end)return alert('현재 2주 기간 내 날짜를 선택하세요.');const src=a.accounts.find(x=>x.name===from);if(!src||src.unrecorded||Number(src.amount)<amount)return alert('보내는 계좌의 입력된 잔액보다 이체액이 큽니다. 잔액을 확인하세요.');moveMoney(a,from,to,amount);if(!Array.isArray(a.transfers))a.transfers=[];a.transfers.push({id:uid(),date,from,to,amount});el('transferAmount').value='';save()};
-el('addSpend').onclick=()=>{const v=getSpending(current()),name=el('spendName').value.trim(),amount=Number(el('spendAmount').value);if(!name||!Number.isFinite(amount)||amount<=0)return alert('사용처와 금액을 입력하세요 / Enter a description and positive amount.');let date=el('spendDate').value;if(!date||date<current().start||date>current().end)return alert('선택한 2주 기간 안의 날짜를 선택하세요 / Date must be in this period.');v.transactions.push({id:uid(),date,name,category:el('spendCategory').value,amount});el('spendName').value='';el('spendAmount').value='';save()};
-el('actualNote').addEventListener('blur',e=>{ensureActual().note=e.target.value;save()});
-el('newPeriod').onclick=()=>{let p=current();let start=prompt('새 기간 시작일 (YYYY-MM-DD)',new Date(new Date(periodEnd(p)+'T12:00:00').getTime()+86400000).toISOString().slice(0,10));if(!start||!/^\d{4}-\d{2}-\d{2}$/.test(start)||Number.isNaN(Date.parse(start)))return;let end=new Date(new Date(start+'T12:00:00').getTime()+13*86400000).toISOString().slice(0,10);if(store.budget.some(x=>x.start===start)){alert('이미 존재하는 기간입니다.');return}let copy=confirm('이전 기간의 수입·지출 항목과 금액을 복사할까요? 자동 고정비는 별도로 연결됩니다.');store.budget.push({id:start,start,end,entries:copy?p.entries.filter(x=>!isSuperseded(x,p)).map(x=>({...x,id:uid()})):[],source:'직접 추가'});selected=start;save();setTab('budget')};
-function dl(name,content,type){let blob=new Blob([content],{type});let url=URL.createObjectURL(blob);let link=document.createElement('a');link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),500)}
-el('exportBtn').onclick=()=>dl(`household-backup-${new Date().toISOString().slice(0,10)}.json`,JSON.stringify(store,null,2),'application/json');
-el('csvBtn').onclick=()=>{let out=[['기간 시작','기간 종료','구분','항목','금액']];sorted().forEach(p=>p.entries.forEach(e=>out.push([p.start,p.end,e.type,e.name,e.amount])));let csv='\ufeff'+out.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');dl('household-budget.csv',csv,'text/csv;charset=utf-8')};
-el('importFile').onchange=async e=>{let file=e.target.files[0];if(!file)return;try{let x=JSON.parse(await file.text());if(!Array.isArray(x.budget)||!Array.isArray(x.actual))throw Error('형식 오류');normalizeBudgetPeriods(x);if(!Array.isArray(x.bills))x.bills=[];if(!x.spending)x.spending={};if(!x.config)x.config={};for(const a of x.actual){if(!Array.isArray(a.hysaTransactions))a.hysaTransactions=[];for(const ac of a.accounts||[])if(!ac.kind)ac.kind=guessKind(ac.name)}if(confirm('기존 앱 데이터가 백업 파일의 내용으로 대체됩니다. 진행할까요?')){store=x;selected=sorted().at(-1)?.id;save()}}catch(err){alert('올바른 가계부 JSON 백업 파일이 아닙니다.')}e.target.value=''};
-el('deletePeriod').onclick=()=>{if(store.budget.length<=1)return alert('마지막 기간은 삭제할 수 없습니다');let p=current();if(confirm(`${p.start} 기간의 예산을 삭제할까요? 실제 잔액 기록은 유지됩니다.`)){store.budget=store.budget.filter(x=>x.id!==p.id);selected=sorted().at(-1).id;save()}};
-el('resetBtn').onclick=()=>{if(confirm('모든 수정 내용이 사라지고 처음 가져온 엑셀 기록으로 돌아갑니다. 초기화할까요?')){store=structuredClone(INITIAL);store.bills=[];store.config={};store.spending={};selected=sorted().at(-1).id;save()}};
-if(!store.budget.some(x=>x.id===selected))selected=sorted().filter(x=>x.start<='2026-11-05').at(-1)?.id||sorted().at(-1)?.id;render();
-</script><script type="module" src="./cloud-sync.js"></script></body></html>
+  <!-- ==================== APPLICATION & FIREBASE MODULE ==================== -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
+    import {
+      getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect,
+      getRedirectResult, onAuthStateChanged, signOut
+    } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
+    import {
+      getFirestore, doc, getDoc, setDoc, onSnapshot, serverTimestamp
+    } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
+
+    // =========================================================================
+    // 1. CONSTANTS & DEFAULT STATE
+    // =========================================================================
+    const LOCAL_KEY = 'biweekly_spending_tracker_v2';
+
+    const DEFAULT_CATEGORIES = [
+      { id: 'cat_groceries', name: '장보기 · Groceries',       emoji: '🛒', target: 0 },
+      { id: 'cat_dining',    name: '외식/카페 · Dining & Cafe', emoji: '☕', target: 0 },
+      { id: 'cat_household', name: '생활용품 · Household',      emoji: '🧻', target: 0 },
+      { id: 'cat_shopping',  name: '쇼핑 · Shopping',          emoji: '🛍️', target: 0 },
+      { id: 'cat_transit',   name: '주유/교통 · Gas & Transit', emoji: '⛽', target: 0 },
+      { id: 'cat_other',     name: '기타 · Other',             emoji: '📦', target: 0 },
+    ];
+
+    function getTodayISO() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    }
+
+    function addDaysISO(iso, days) {
+      const [y, m, d] = iso.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      dt.setDate(dt.getDate() + days);
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+    }
+
+    function formatShortDate(iso) {
+      return iso ? iso.replace(/-/g, '.') : '';
+    }
+
+    function formatUSD(amount) {
+      const num = Number(amount) || 0;
+      const sign = num < 0 ? '-' : '';
+      return `${sign}$${Math.abs(num).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
+
+    function calculateDaysLeft(startDateISO) {
+      const endDateISO = addDaysISO(startDateISO, 13);
+      const [ey, em, ed] = endDateISO.split('-').map(Number);
+      const endDt = new Date(ey, em - 1, ed, 23, 59, 59);
+      const now = new Date();
+      const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      return Math.max(0, Math.ceil((endDt - todayStart) / 86400000));
+    }
+
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function createInitialState() {
+      return {
+        categories: structuredClone(DEFAULT_CATEGORIES),
+        currentCycle: {
+          id: 'cycle_' + Date.now(),
+          startDate: getTodayISO(),
+          budget: 1400,
+          transactions: []
+        },
+        history: []
+      };
+    }
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(LOCAL_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed?.currentCycle && Array.isArray(parsed.categories)) return parsed;
+        }
+      } catch (e) {
+        console.error('Local load failed:', e);
+      }
+      return createInitialState();
+    }
+
+    // =========================================================================
+    // 2. APP & CLOUD STATE
+    // =========================================================================
+    let state = loadLocalState();
+    let activeTab = 'current';
+    let activeCategoryFilter = null;
+    let expandedHistoryIds = new Set();
+    let confirmCallback = null;
+
+    // Firebase sync variables
+    let auth = null;
+    let db = null;
+    let docRef = null;
+    let stopListening = null;
+    let cloudInitialized = false;
+    let dirty = false;
+    let pendingTimer = null;
+    let lastRemoteSerialized = null;
+
+    const $ = id => document.getElementById(id);
+
+    function setSyncStatus(text, tone = 'neutral') {
+      const pill = $('syncStatusPill');
+      pill.textContent = text;
+      const styles = {
+        neutral: 'bg-white border-slate-200 text-slate-600',
+        ok:      'bg-emerald-50 border-emerald-200 text-emerald-700',
+        warn:    'bg-amber-50 border-amber-200 text-amber-700',
+        error:   'bg-rose-50 border-rose-200 text-rose-700',
+      };
+      pill.className = `inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${styles[tone] || styles.neutral}`;
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(LOCAL_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error('LocalStorage save error:', e);
+      }
+      queueCloudSave(state);
+    }
+
+    function queueCloudSave(newData) {
+      if (!cloudInitialized || !docRef) return;
+      dirty = true;
+      setSyncStatus('☁ 저장 중… · Saving…', 'warn');
+      clearTimeout(pendingTimer);
+      const snapshot = structuredClone(newData);
+      pendingTimer = setTimeout(async () => {
+        try {
+          await setDoc(docRef, {
+            spendingTracker: snapshot,
+            spendingTrackerUpdatedAt: serverTimestamp()
+          }, { merge: true });
+
+          if (JSON.stringify(snapshot) === JSON.stringify(state)) {
+            dirty = false;
+            lastRemoteSerialized = JSON.stringify(state);
+            setSyncStatus('☁ 동기화됨 · Synced', 'ok');
+          }
+        } catch (err) {
+          console.error('Cloud save error:', err);
+          setSyncStatus('☁ 저장 실패 · Save Error', 'error');
+        }
+      }, 700);
+    }
+
+    // =========================================================================
+    // 2.5 LEGACY LEDGER IMPORTER (Non-destructive read from ledger.spending)
+    // =========================================================================
+    function guessLegacyEmoji(key, label) {
+      const text = `${key} ${label}`.toLowerCase();
+      if (/grocer|장보기|마트/.test(text)) return '🛒';
+      if (/dining|cafe|coffee|외식|카페|커피/.test(text)) return '☕';
+      if (/house|생활|생필/.test(text)) return '🧻';
+      if (/shop|쇼핑/.test(text)) return '🛍️';
+      if (/kid|아이|육아/.test(text)) return '🧸';
+      if (/trans|gas|교통|주유/.test(text)) return '⛽';
+      if (/other|기타/.test(text)) return '📦';
+      return '🏷️';
+    }
+
+    function importLegacyLedger(ledger) {
+      if (!ledger || typeof ledger !== 'object') return null;
+      const legacySpending = ledger.spending && typeof ledger.spending === 'object' ? ledger.spending : {};
+      const legacyBudget = Array.isArray(ledger.budget) ? ledger.budget : [];
+      const legacyCats = ledger.config?.spendCategories && typeof ledger.config.spendCategories === 'object'
+        ? ledger.config.spendCategories
+        : {};
+
+      // 1) Merge legacy categories with defaults so all legacy transactions keep original labels
+      const mergedCategories = [];
+      const catKeyToId = {};
+
+      for (const [key, label] of Object.entries(legacyCats)) {
+        const id = `legacy_${String(key).replace(/[^a-zA-Z0-9_]/g, '_')}`;
+        catKeyToId[key] = id;
+        mergedCategories.push({
+          id,
+          name: String(label || key),
+          emoji: guessLegacyEmoji(key, label),
+          target: 0
+        });
+      }
+
+      if (mergedCategories.length === 0) {
+        mergedCategories.push(...structuredClone(DEFAULT_CATEGORIES));
+      }
+
+      const ensureCategoryId = (rawKey) => {
+        const key = String(rawKey || 'Other');
+        if (catKeyToId[key]) return catKeyToId[key];
+        const byName = mergedCategories.find(c => c.id === key || c.name.toLowerCase().includes(key.toLowerCase()));
+        if (byName) {
+          catKeyToId[key] = byName.id;
+          return byName.id;
+        }
+        const newId = `legacy_${key.replace(/[^a-zA-Z0-9_]/g, '_')}`;
+        catKeyToId[key] = newId;
+        mergedCategories.push({
+          id: newId,
+          name: key,
+          emoji: guessLegacyEmoji(key, key),
+          target: 0
+        });
+        return newId;
+      };
+
+      // 2) Build period lookup from ledger.budget for exact start dates
+      const budgetMap = new Map();
+      for (const b of legacyBudget) {
+        if (b && b.id) budgetMap.set(b.id, b);
+      }
+
+      // 3) Convert all periods that exist in ledger.spending
+      const periodIds = Object.keys(legacySpending);
+      if (periodIds.length === 0) return null;
+
+      let totalTxCount = 0;
+      const convertedCycles = [];
+
+      for (const pid of periodIds) {
+        const sp = legacySpending[pid];
+        if (!sp || typeof sp !== 'object') continue;
+        const bMeta = budgetMap.get(pid);
+        const startCandidate = bMeta?.start || pid;
+        const startDate = /^\d{4}-\d{2}-\d{2}$/.test(startCandidate) ? startCandidate : getTodayISO();
+        const budget = Number(sp.limit) > 0 ? Number(sp.limit) : 1400;
+        const rawTxs = Array.isArray(sp.transactions) ? sp.transactions : [];
+
+        const transactions = rawTxs
+          .filter(t => t && Number(t.amount) > 0)
+          .map((t, idx) => {
+            totalTxCount++;
+            return {
+              id: t.id || `legacy_tx_${pid}_${idx}`,
+              date: /^\d{4}-\d{2}-\d{2}$/.test(t.date || '') ? t.date : startDate,
+              amount: Number(t.amount),
+              categoryId: ensureCategoryId(t.category),
+              memo: String(t.name || '').trim(),
+              createdAt: Date.now() - (rawTxs.length - idx)
+            };
+          });
+
+        convertedCycles.push({
+          id: `cycle_${pid}`,
+          startDate,
+          budget,
+          transactions
+        });
+      }
+
+      if (convertedCycles.length === 0) return null;
+
+      // 4) Sort chronologically ascending: latest is currentCycle, earlier ones go to history (newest first)
+      convertedCycles.sort((a, b) => a.startDate.localeCompare(b.startDate));
+      const currentCycle = convertedCycles.pop();
+      const history = convertedCycles.reverse();
+
+      return {
+        importedState: {
+          categories: mergedCategories,
+          currentCycle,
+          history
+        },
+        periodCount: history.length + 1,
+        txCount: totalTxCount
+      };
+    }
+
+    // =========================================================================
+    // 3. FIREBASE INITIALIZATION (Dynamic import with Local Fallback)
+    // =========================================================================
+    async function initFirebaseSync() {
+      let firebaseConfig = null;
+      try {
+        const mod = await import('./firebase-config.js');
+        firebaseConfig = mod?.firebaseConfig;
+      } catch (e) {
+        // Expected in local preview / sandbox without firebase-config.js
+        setSyncStatus('로컬 모드 · Local Mode', 'neutral');
+        return;
+      }
+
+      const isConfigured = firebaseConfig &&
+        firebaseConfig.apiKey && !firebaseConfig.apiKey.includes('PASTE_') &&
+        firebaseConfig.projectId && !firebaseConfig.projectId.includes('PASTE_') &&
+        firebaseConfig.appId && !firebaseConfig.appId.includes('PASTE_');
+
+      if (!isConfigured) {
+        setSyncStatus('로컬 모드 · Local Mode', 'neutral');
+        return;
+      }
+
+      try {
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        $('googleSignInBtn').addEventListener('click', async () => {
+          const provider = new GoogleAuthProvider();
+          try {
+            await signInWithPopup(auth, provider);
+          } catch (e) {
+            if (['auth/popup-blocked', 'auth/operation-not-supported-in-this-environment'].includes(e.code)) {
+              await signInWithRedirect(auth, provider);
+            } else if (e.code !== 'auth/popup-closed-by-user') {
+              $('authGateMsg').textContent = `로그인 오류 · Sign-in error: ${e.code || e.message}`;
+            }
+          }
+        });
+
+        $('signOutBtn').addEventListener('click', async () => {
+          stopListening?.();
+          stopListening = null;
+          cloudInitialized = false;
+          dirty = false;
+          clearTimeout(pendingTimer);
+          await signOut(auth);
+        });
+
+        getRedirectResult(auth).catch(err => {
+          console.error('Redirect error:', err);
+        });
+
+        onAuthStateChanged(auth, async (user) => {
+          stopListening?.();
+          stopListening = null;
+
+          if (!user) {
+            cloudInitialized = false;
+            dirty = false;
+            docRef = null;
+            $('signOutBtn').classList.add('hidden');
+            setSyncStatus('☁ 로그인 필요 · Sign in', 'warn');
+            $('authGate').classList.remove('hidden');
+            $('authGate').classList.add('flex');
+            return;
+          }
+
+          // Signed in
+          $('authGate').classList.add('hidden');
+          $('authGate').classList.remove('flex');
+          $('signOutBtn').classList.remove('hidden');
+          setSyncStatus('☁ 불러오는 중… · Loading…', 'warn');
+
+          docRef = doc(db, 'users', user.uid, 'ledger', 'main');
+
+          try {
+            const snap = await getDoc(docRef);
+            const docData = snap.exists() ? snap.data() : {};
+            const remote = docData?.spendingTracker;
+
+            if (remote && remote.currentCycle && Array.isArray(remote.categories)) {
+              state = structuredClone(remote);
+              lastRemoteSerialized = JSON.stringify(state);
+              localStorage.setItem(LOCAL_KEY, lastRemoteSerialized);
+              renderAll();
+            } else if (docData?.ledger) {
+              // Auto-import legacy spending records without touching docData.ledger
+              const imported = importLegacyLedger(docData.ledger);
+              if (imported) {
+                state = imported.importedState;
+                localStorage.setItem(LOCAL_KEY, JSON.stringify(state));
+                renderAll();
+                showToast(`기존 기록 ${imported.periodCount}개 기간(${imported.txCount}건) 불러옴 · Legacy imported`);
+              }
+              await setDoc(docRef, {
+                spendingTracker: structuredClone(state),
+                spendingTrackerUpdatedAt: serverTimestamp()
+              }, { merge: true });
+              lastRemoteSerialized = JSON.stringify(state);
+            } else {
+              // First time using Spending Tracker on this account: seed cloud safely with merge:true
+              await setDoc(docRef, {
+                spendingTracker: structuredClone(state),
+                spendingTrackerUpdatedAt: serverTimestamp()
+              }, { merge: true });
+              lastRemoteSerialized = JSON.stringify(state);
+            }
+
+            cloudInitialized = true;
+            dirty = false;
+            setSyncStatus('☁ 동기화됨 · Synced', 'ok');
+
+            // Real-time listener for phone <-> laptop sync
+            stopListening = onSnapshot(docRef, (docSnap) => {
+              if (!docSnap.exists() || docSnap.metadata.hasPendingWrites) return;
+              const remoteData = docSnap.data()?.spendingTracker;
+              if (!remoteData || !remoteData.currentCycle) return;
+              const serialized = JSON.stringify(remoteData);
+              lastRemoteSerialized = serialized;
+              if (dirty) return;
+              if (serialized !== JSON.stringify(state)) {
+                state = structuredClone(remoteData);
+                localStorage.setItem(LOCAL_KEY, serialized);
+                renderAll();
+                setSyncStatus('☁ 동기화됨 · Updated', 'ok');
+              }
+            }, (err) => {
+              console.error('Snapshot error:', err);
+              setSyncStatus('☁ 동기화 오류 · Sync Error', 'error');
+            });
+
+          } catch (err) {
+            console.error('Firestore access error:', err);
+            setSyncStatus('☁ 연결 실패 · Error', 'error');
+          }
+        });
+
+      } catch (err) {
+        console.error('Firebase init error:', err);
+        setSyncStatus('로컬 모드 · Local Mode', 'neutral');
+      }
+    }
+
+    // =========================================================================
+    // 4. UI HELPERS (Toast, Modals, Confirm)
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    function openModal(id) {
+      const el = $(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const el = $(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function openConfirm(title, message, okLabel, onConfirm) {
+      $('confirmTitle').textContent = title;
+      $('confirmMessage').textContent = message;
+      $('confirmOkBtn').textContent = okLabel || '삭제 · Delete';
+      confirmCallback = onConfirm;
+      openModal('confirmModal');
+    }
+
+    function getCategoryById(id) {
+      return state.categories.find(c => c.id === id) || { id: 'unknown', name: '기타 · Other', emoji: '📦', target: 0 };
+    }
+
+    // =========================================================================
+    // 5. RENDER FUNCTIONS
+    // =========================================================================
+    function renderAll() {
+      renderTabs();
+      populateCategorySelects();
+      if (activeTab === 'current') {
+        renderDashboard();
+        renderCategoryPills();
+        renderTransactions();
+      } else {
+        renderHistory();
+      }
+    }
+
+    function renderTabs() {
+      const badge = $('historyCountBadge');
+      if (state.history.length > 0) {
+        badge.textContent = state.history.length;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      if (activeTab === 'current') {
+        $('tabCurrent').className = 'py-2.5 text-xs sm:text-sm font-bold rounded-xl transition-all bg-white text-slate-900 shadow-sm';
+        $('tabHistory').className = 'py-2.5 text-xs sm:text-sm font-bold rounded-xl transition-all text-slate-500 hover:text-slate-800 flex items-center justify-center gap-1.5';
+        $('viewCurrent').classList.remove('hidden');
+        $('viewHistory').classList.add('hidden');
+      } else {
+        $('tabHistory').className = 'py-2.5 text-xs sm:text-sm font-bold rounded-xl transition-all bg-white text-slate-900 shadow-sm flex items-center justify-center gap-1.5';
+        $('tabCurrent').className = 'py-2.5 text-xs sm:text-sm font-bold rounded-xl transition-all text-slate-500 hover:text-slate-800';
+        $('viewHistory').classList.remove('hidden');
+        $('viewCurrent').classList.add('hidden');
+      }
+    }
+
+    function populateCategorySelects() {
+      const quickSelect = $('quickCategory');
+      const editSelect = $('editTxCategory');
+      const prevQuick = quickSelect.value;
+
+      const optionsHtml = state.categories.map(c =>
+        `<option value="${escapeHTML(c.id)}">${escapeHTML(c.emoji)} ${escapeHTML(c.name)}</option>`
+      ).join('');
+
+      quickSelect.innerHTML = optionsHtml;
+      editSelect.innerHTML = optionsHtml;
+
+      if (prevQuick && state.categories.some(c => c.id === prevQuick)) {
+        quickSelect.value = prevQuick;
+      }
+
+      // Default quick date to today if within period, else startDate
+      const dateInput = $('quickDate');
+      if (!dateInput.value) {
+        const today = getTodayISO();
+        const end = addDaysISO(state.currentCycle.startDate, 13);
+        dateInput.value = (today >= state.currentCycle.startDate && today <= end) ? today : state.currentCycle.startDate;
+      }
+    }
+
+    function renderDashboard() {
+      const cycle = state.currentCycle;
+      const endDate = addDaysISO(cycle.startDate, 13);
+      const budget = Number(cycle.budget) || 1400;
+      const totalSpent = cycle.transactions.reduce((sum, tx) => sum + Number(tx.amount), 0);
+      const remaining = budget - totalSpent;
+      const pct = budget > 0 ? (totalSpent / budget) * 100 : 0;
+      const clampedPct = Math.min(100, Math.max(0, pct));
+
+      $('periodRangeText').textContent = `${formatShortDate(cycle.startDate)} ~ ${formatShortDate(endDate)} (14일)`;
+      $('budgetTotalText').textContent = formatUSD(budget);
+      $('totalSpentText').textContent = formatUSD(totalSpent);
+
+      const remEl = $('remainingAmount');
+      remEl.textContent = formatUSD(remaining);
+      remEl.className = `text-3xl sm:text-4xl font-extrabold tracking-tight mt-0.5 ${remaining < 0 ? 'text-rose-600' : 'text-slate-900'}`;
+
+      const pctEl = $('percentUsedText');
+      pctEl.textContent = `${pct.toFixed(1)}%`;
+
+      const barEl = $('budgetProgressBar');
+      barEl.style.width = `${clampedPct}%`;
+      if (pct > 95) {
+        barEl.className = 'h-full rounded-full bg-rose-500 transition-all duration-500 ease-out';
+        pctEl.className = 'font-bold text-rose-600';
+      } else if (pct >= 75) {
+        barEl.className = 'h-full rounded-full bg-amber-500 transition-all duration-500 ease-out';
+        pctEl.className = 'font-bold text-amber-600';
+      } else {
+        barEl.className = 'h-full rounded-full bg-emerald-500 transition-all duration-500 ease-out';
+        pctEl.className = 'font-bold text-emerald-600';
+      }
+
+      const daysLeft = calculateDaysLeft(cycle.startDate);
+      $('daysLeftText').textContent = daysLeft > 0 ? `${daysLeft}일 · ${daysLeft}d` : '종료 · Ended';
+
+      const daily = daysLeft > 0 ? Math.max(0, remaining) / daysLeft : 0;
+      const dailyEl = $('dailyAllowanceText');
+      dailyEl.textContent = formatUSD(daily);
+      dailyEl.className = `text-base font-extrabold mt-0.5 ${remaining <= 0 ? 'text-rose-600' : 'text-brand-600'}`;
+    }
+
+    function renderCategoryPills() {
+      const container = $('categoryPillsContainer');
+      const banner = $('activeFilterBanner');
+      const spendMap = {};
+
+      state.currentCycle.transactions.forEach(tx => {
+        spendMap[tx.categoryId] = (spendMap[tx.categoryId] || 0) + Number(tx.amount);
+      });
+
+      if (activeCategoryFilter) {
+        const cat = getCategoryById(activeCategoryFilter);
+        $('activeFilterText').textContent = `${cat.emoji} ${cat.name} 필터 적용됨 · Filtered`;
+        banner.classList.remove('hidden');
+      } else {
+        banner.classList.add('hidden');
+      }
+
+      container.innerHTML = state.categories.map(cat => {
+        const spent = spendMap[cat.id] || 0;
+        const isSelected = activeCategoryFilter === cat.id;
+        const overTarget = cat.target > 0 && spent > cat.target;
+
+        return `
+          <button type="button" data-filter-cat="${escapeHTML(cat.id)}"
+            class="px-3 py-2 rounded-2xl text-xs font-semibold border transition flex items-center gap-1.5 ${
+              isSelected
+                ? 'bg-brand-600 text-white border-brand-600 shadow-sm'
+                : 'bg-[#f8faf9] text-slate-700 border-slate-200 hover:bg-slate-100'
+            }">
+            <span>${escapeHTML(cat.emoji)}</span>
+            <span>${escapeHTML(cat.name)}</span>
+            <span class="ml-0.5 font-extrabold ${
+              isSelected ? 'text-brand-100' : (overTarget ? 'text-rose-600' : 'text-slate-900')
+            }">${formatUSD(spent)}${cat.target > 0 ? ` / $${cat.target}` : ''}</span>
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('[data-filter-cat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-filter-cat');
+          activeCategoryFilter = activeCategoryFilter === id ? null : id;
+          renderCategoryPills();
+          renderTransactions();
+        });
+      });
+    }
+
+    function renderTransactions() {
+      const container = $('transactionsList');
+      let txs = [...state.currentCycle.transactions];
+      if (activeCategoryFilter) {
+        txs = txs.filter(t => t.categoryId === activeCategoryFilter);
+      }
+
+      $('txCountBadge').textContent = `${txs.length}`;
+
+      if (txs.length === 0) {
+        container.innerHTML = `
+          <div class="py-10 text-center">
+            <div class="text-2xl mb-1.5">🧾</div>
+            <p class="text-sm font-medium text-slate-600">기록된 지출이 없습니다</p>
+            <p class="text-xs text-slate-400 mt-0.5">No transactions recorded yet.</p>
+          </div>
+        `;
+        return;
+      }
+
+      txs.sort((a, b) => {
+        if (b.date !== a.date) return b.date.localeCompare(a.date);
+        return (b.createdAt || 0) - (a.createdAt || 0);
+      });
+
+      container.innerHTML = txs.map(tx => {
+        const cat = getCategoryById(tx.categoryId);
+        return `
+          <div class="py-3 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-9 h-9 rounded-xl bg-[#f2f7f5] flex items-center justify-center text-base shrink-0">${escapeHTML(cat.emoji)}</span>
+              <div class="min-w-0">
+                <div class="text-sm font-semibold text-slate-900 truncate">${escapeHTML(tx.memo || cat.name)}</div>
+                <div class="text-[11px] text-slate-400 font-medium truncate">${formatShortDate(tx.date)} · ${escapeHTML(cat.name)}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span class="text-sm font-extrabold text-slate-900 mr-1">${formatUSD(tx.amount)}</span>
+              <button type="button" data-edit-tx="${escapeHTML(tx.id)}" title="수정 · Edit"
+                class="p-1.5 rounded-lg text-slate-400 hover:text-brand-600 hover:bg-brand-50 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536M9 13l6.586-6.586a2 2 0 112.828 2.828L11.828 15.828a2 2 0 01-1.414.586H8v-2.414a2 2 0 01.586-1.414z" />
+                </svg>
+              </button>
+              <button type="button" data-del-tx="${escapeHTML(tx.id)}" title="삭제 · Delete"
+                class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('[data-edit-tx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tx = state.currentCycle.transactions.find(t => t.id === btn.getAttribute('data-edit-tx'));
+          if (!tx) return;
+          $('editTxId').value = tx.id;
+          $('editTxDate').value = tx.date;
+          $('editTxAmount').value = tx.amount;
+          $('editTxCategory').value = tx.categoryId;
+          $('editTxMemo').value = tx.memo || '';
+          openModal('editTxModal');
+        });
+      });
+
+      container.querySelectorAll('[data-del-tx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-del-tx');
+          openConfirm(
+            '지출 삭제 · Delete Expense',
+            '이 지출 내역을 삭제할까요?\nDelete this transaction?',
+            '삭제 · Delete',
+            () => {
+              state.currentCycle.transactions = state.currentCycle.transactions.filter(t => t.id !== id);
+              saveState();
+              renderAll();
+              showToast('삭제됨 · Deleted');
+            }
+          );
+        });
+      });
+    }
+
+    function renderHistory() {
+      const container = $('historyListContainer');
+      if (state.history.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-3xl p-10 text-center shadow-soft border border-[#e5ebe5]">
+            <div class="text-3xl mb-2">🗂️</div>
+            <p class="text-sm font-semibold text-slate-600">아직 보관된 2주 기록이 없어요</p>
+            <p class="text-xs text-slate-400 mt-1">No archived cycles yet. Tap <strong>+ New 2 Weeks</strong> on payday.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = state.history.map(cycle => {
+        const endDate = addDaysISO(cycle.startDate, 13);
+        const totalSpent = cycle.transactions.reduce((s, t) => s + Number(t.amount), 0);
+        const remaining = cycle.budget - totalSpent;
+        const pct = cycle.budget > 0 ? Math.min(100, (totalSpent / cycle.budget) * 100) : 0;
+        const isExpanded = expandedHistoryIds.has(cycle.id);
+        const sortedTxs = [...cycle.transactions].sort((a, b) => b.date.localeCompare(a.date));
+
+        return `
+          <article class="bg-white rounded-3xl p-5 shadow-soft border border-[#e5ebe5]">
+            <div class="flex items-start justify-between gap-2 mb-2.5">
+              <div>
+                <div class="text-xs font-semibold text-brand-700">${formatShortDate(cycle.startDate)} ~ ${formatShortDate(endDate)}</div>
+                <div class="text-lg font-extrabold text-slate-900 mt-0.5">
+                  ${formatUSD(totalSpent)} <span class="text-xs font-medium text-slate-400">/ ${formatUSD(cycle.budget)}</span>
+                </div>
+              </div>
+              <div class="flex items-center gap-1">
+                <button type="button" data-csv-history="${escapeHTML(cycle.id)}" title="CSV 내보내기 · Export CSV"
+                  class="p-2 rounded-xl text-slate-500 hover:text-brand-600 hover:bg-brand-50 transition">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+                  </svg>
+                </button>
+                <button type="button" data-del-history="${escapeHTML(cycle.id)}" title="삭제 · Delete"
+                  class="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-2.5">
+              <div class="h-full rounded-full ${remaining < 0 ? 'bg-rose-500' : 'bg-emerald-500'}" style="width: ${pct}%"></div>
+            </div>
+
+            <div class="flex items-center justify-between text-xs font-semibold">
+              <span class="${remaining < 0 ? 'text-rose-600' : 'text-emerald-600'}">
+                ${remaining < 0 ? `${formatUSD(Math.abs(remaining))} 초과 · Over` : `${formatUSD(remaining)} 남음 · Saved`}
+              </span>
+              <button type="button" data-toggle-history="${escapeHTML(cycle.id)}" class="text-slate-500 hover:text-slate-900">
+                ${cycle.transactions.length}건 · ${isExpanded ? '접기 ▲' : '상세 보기 ▼'}
+              </button>
+            </div>
+
+            ${isExpanded ? `
+              <div class="mt-4 pt-3 border-t border-slate-100 divide-y divide-slate-100">
+                ${sortedTxs.length === 0
+                  ? `<p class="text-xs text-slate-400 py-3 text-center">지출 내역 없음 · No transactions</p>`
+                  : sortedTxs.map(tx => {
+                      const cat = getCategoryById(tx.categoryId);
+                      return `
+                        <div class="py-2 flex items-center justify-between text-xs">
+                          <div class="min-w-0 pr-2">
+                            <span class="font-semibold text-slate-800">${escapeHTML(cat.emoji)} ${escapeHTML(tx.memo || cat.name)}</span>
+                            <span class="text-slate-400 ml-1">${formatShortDate(tx.date)}</span>
+                          </div>
+                          <span class="font-bold text-slate-900 shrink-0">${formatUSD(tx.amount)}</span>
+                        </div>
+                      `;
+                    }).join('')
+                }
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
+
+      container.querySelectorAll('[data-toggle-history]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-toggle-history');
+          if (expandedHistoryIds.has(id)) expandedHistoryIds.delete(id);
+          else expandedHistoryIds.add(id);
+          renderHistory();
+        });
+      });
+
+      container.querySelectorAll('[data-csv-history]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cycle = state.history.find(h => h.id === btn.getAttribute('data-csv-history'));
+          if (cycle) exportCycleToCSV(cycle);
+        });
+      });
+
+      container.querySelectorAll('[data-del-history]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-del-history');
+          openConfirm(
+            '기록 삭제 · Delete Cycle',
+            '이 2주 기록을 영구 삭제할까요?\nPermanently delete this archived cycle?',
+            '삭제 · Delete',
+            () => {
+              state.history = state.history.filter(h => h.id !== id);
+              expandedHistoryIds.delete(id);
+              saveState();
+              renderAll();
+              showToast('삭제됨 · Deleted');
+            }
+          );
+        });
+      });
+    }
+
+    // =========================================================================
+    // 6. CATEGORY EDITOR
+    // =========================================================================
+    function resetCategoryForm() {
+      $('editCatId').value = '';
+      $('catEmoji').value = '🏷️';
+      $('catName').value = '';
+      $('catTarget').value = '';
+      $('saveCatBtn').textContent = '추가 · Add';
+      $('cancelCatEditBtn').classList.add('hidden');
+    }
+
+    function renderCategoryEditorList() {
+      const container = $('categoryEditorList');
+      container.innerHTML = state.categories.map(cat => `
+        <div class="flex items-center justify-between p-2.5 rounded-2xl bg-white border border-slate-100 shadow-sm">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-8 h-8 rounded-xl bg-brand-50 flex items-center justify-center text-base shrink-0">${escapeHTML(cat.emoji)}</span>
+            <div class="min-w-0">
+              <div class="text-xs sm:text-sm font-semibold text-slate-800 truncate">${escapeHTML(cat.name)}</div>
+              ${cat.target > 0 ? `<div class="text-[11px] text-slate-400">목표 · Target ${formatUSD(cat.target)}</div>` : ''}
+            </div>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" data-edit-cat="${escapeHTML(cat.id)}" class="px-2 py-1 rounded-lg text-xs font-semibold text-slate-500 hover:bg-slate-100">수정</button>
+            <button type="button" data-del-cat="${escapeHTML(cat.id)}" class="px-2 py-1 rounded-lg text-xs font-semibold text-rose-500 hover:bg-rose-50">삭제</button>
+          </div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('[data-edit-cat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cat = state.categories.find(c => c.id === btn.getAttribute('data-edit-cat'));
+          if (!cat) return;
+          $('editCatId').value = cat.id;
+          $('catEmoji').value = cat.emoji;
+          $('catName').value = cat.name;
+          $('catTarget').value = cat.target || '';
+          $('saveCatBtn').textContent = '저장 · Save';
+          $('cancelCatEditBtn').classList.remove('hidden');
+        });
+      });
+
+      container.querySelectorAll('[data-del-cat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (state.categories.length <= 1) {
+            showToast('최소 1개 필요 · Keep at least 1 category');
+            return;
+          }
+          const id = btn.getAttribute('data-del-cat');
+          const cat = getCategoryById(id);
+          openConfirm(
+            '카테고리 삭제 · Delete Category',
+            `'${cat.name}' 카테고리를 삭제할까요?\nDelete this category?`,
+            '삭제 · Delete',
+            () => {
+              state.categories = state.categories.filter(c => c.id !== id);
+              if (activeCategoryFilter === id) activeCategoryFilter = null;
+              saveState();
+              renderCategoryEditorList();
+              renderAll();
+              showToast('삭제됨 · Category deleted');
+            }
+          );
+        });
+      });
+    }
+
+    // =========================================================================
+    // 7. CSV EXPORT & JSON BACKUP
+    // =========================================================================
+    function exportCycleToCSV(cycle) {
+      const endDate = addDaysISO(cycle.startDate, 13);
+      const headers = ['Date (날짜)', 'Category (카테고리)', 'Note (메모)', 'Amount USD (금액)'];
+      const rows = [...cycle.transactions]
+        .sort((a, b) => a.date.localeCompare(b.date))
+        .map(tx => {
+          const cat = getCategoryById(tx.categoryId);
+          return [tx.date, cat.name, tx.memo || '', Number(tx.amount).toFixed(2)]
+            .map(v => `"${String(v).replace(/"/g, '""')}"`).join(',');
+        });
+
+      const csv = '\uFEFF' + [headers.join(','), ...rows].join('\r\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `spending_${cycle.startDate}_to_${endDate}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('CSV 다운로드 완료 · Exported CSV');
+    }
+
+    // =========================================================================
+    // 8. EVENT LISTENERS
+    // =========================================================================
+    $('tabCurrent').addEventListener('click', () => { activeTab = 'current'; renderAll(); });
+    $('tabHistory').addEventListener('click', () => { activeTab = 'history'; renderAll(); });
+    $('exportCurrentBtn').addEventListener('click', () => exportCycleToCSV(state.currentCycle));
+
+    $('clearFilterBtn').addEventListener('click', () => {
+      activeCategoryFilter = null;
+      renderCategoryPills();
+      renderTransactions();
+    });
+
+    // Quick Add Expense
+    $('quickAddForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const date = $('quickDate').value;
+      const amount = parseFloat($('quickAmount').value);
+      const categoryId = $('quickCategory').value;
+      const memo = $('quickMemo').value.trim();
+
+      if (!date || !amount || amount <= 0 || !categoryId) return;
+
+      state.currentCycle.transactions.push({
+        id: 'tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        date, amount, categoryId, memo,
+        createdAt: Date.now()
+      });
+
+      $('quickAmount').value = '';
+      $('quickMemo').value = '';
+      saveState();
+      renderAll();
+      showToast('저장됨 · Expense added');
+    });
+
+    // Edit Expense Submit
+    $('editTxForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = $('editTxId').value;
+      const idx = state.currentCycle.transactions.findIndex(t => t.id === id);
+      if (idx === -1) return;
+
+      state.currentCycle.transactions[idx] = {
+        ...state.currentCycle.transactions[idx],
+        date: $('editTxDate').value,
+        amount: parseFloat($('editTxAmount').value),
+        categoryId: $('editTxCategory').value,
+        memo: $('editTxMemo').value.trim(),
+      };
+      saveState();
+      closeModal('editTxModal');
+      renderAll();
+      showToast('수정됨 · Updated');
+    });
+
+    // New 2-Week Cycle
+    $('newCycleBtn').addEventListener('click', () => {
+      $('newCycleStartInput').value = getTodayISO();
+      $('newCycleBudgetInput').value = state.currentCycle.budget || 1400;
+      openModal('newCycleModal');
+    });
+
+    $('newCycleForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const startDate = $('newCycleStartInput').value;
+      const budget = parseFloat($('newCycleBudgetInput').value) || 1400;
+      if (!startDate) return;
+
+      state.history.unshift(structuredClone(state.currentCycle));
+      state.currentCycle = {
+        id: 'cycle_' + Date.now(),
+        startDate,
+        budget,
+        transactions: []
+      };
+      activeCategoryFilter = null;
+      $('quickDate').value = startDate;
+      saveState();
+      closeModal('newCycleModal');
+      renderAll();
+      showToast('새 2주 시작! · New cycle started 🎉');
+    });
+
+    // Category Editor
+    $('openCategoryEditorBtn').addEventListener('click', () => {
+      resetCategoryForm();
+      renderCategoryEditorList();
+      openModal('categoryModal');
+    });
+
+    $('cancelCatEditBtn').addEventListener('click', resetCategoryForm);
+
+    $('categoryForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const editId = $('editCatId').value;
+      const emoji = $('catEmoji').value.trim() || '🏷️';
+      const name = $('catName').value.trim();
+      const target = parseFloat($('catTarget').value) || 0;
+      if (!name) return;
+
+      if (editId) {
+        const idx = state.categories.findIndex(c => c.id === editId);
+        if (idx !== -1) state.categories[idx] = { ...state.categories[idx], emoji, name, target };
+        showToast('수정됨 · Category updated');
+      } else {
+        state.categories.push({ id: 'cat_' + Date.now(), emoji, name, target });
+        showToast('추가됨 · Category added');
+      }
+
+      saveState();
+      resetCategoryForm();
+      renderCategoryEditorList();
+      renderAll();
+    });
+
+    // Settings & JSON Backup/Restore
+    $('openSettingsBtn').addEventListener('click', () => {
+      $('settingBudget').value = state.currentCycle.budget;
+      $('settingStartDate').value = state.currentCycle.startDate;
+      openModal('settingsModal');
+    });
+
+    $('settingsForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const budget = parseFloat($('settingBudget').value);
+      const startDate = $('settingStartDate').value;
+      if (budget > 0 && startDate) {
+        state.currentCycle.budget = budget;
+        state.currentCycle.startDate = startDate;
+        saveState();
+        closeModal('settingsModal');
+        renderAll();
+        showToast('설정 저장됨 · Settings saved');
+      }
+    });
+
+    $('exportJsonBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `biweekly-spending-backup-${getTodayISO()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('JSON 백업 완료 · Exported JSON');
+    });
+
+    $('importJsonInput').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        if (!parsed?.currentCycle || !Array.isArray(parsed.categories)) throw new Error('Invalid format');
+        closeModal('settingsModal');
+        openConfirm(
+          '백업 복원 · Restore Backup',
+          '현재 데이터가 선택한 JSON 백업으로 교체됩니다.\nReplace current data with this backup?',
+          '복원 · Restore',
+          () => {
+            state = parsed;
+            saveState();
+            renderAll();
+            showToast('복원 완료 · Restored');
+          }
+        );
+      } catch (err) {
+        showToast('올바른 JSON 파일이 아닙니다 · Invalid JSON');
+      }
+      e.target.value = '';
+    });
+
+    // Manual Re-import from Legacy Ledger
+    $('reimportLegacyBtn').addEventListener('click', async () => {
+      if (!cloudInitialized || !docRef) {
+        showToast('Google 로그인 후 사용할 수 있습니다 · Sign in first');
+        return;
+      }
+      try {
+        const snap = await getDoc(docRef);
+        const legacyLedger = snap.exists() ? snap.data()?.ledger : null;
+        const imported = importLegacyLedger(legacyLedger);
+        if (!imported) {
+          showToast('불러올 기존 생활비 기록이 없습니다 · No legacy spending records found');
+          return;
+        }
+        closeModal('settingsModal');
+        openConfirm(
+          '기존 기록 불러오기 · Re-import Legacy',
+          `기존 가계부에서 ${imported.periodCount}개 기간(${imported.txCount}건)을 찾았습니다.\n현재 스팬딩 트래커에 덮어쓸까요? (기존 가계부 원본은 그대로 유지됩니다)`,
+          '불러오기 · Import',
+          () => {
+            state = imported.importedState;
+            activeCategoryFilter = null;
+            saveState();
+            renderAll();
+            showToast(`기존 기록 ${imported.txCount}건 불러옴 · Imported`);
+          }
+        );
+      } catch (err) {
+        console.error('Re-import error:', err);
+        showToast('불러오기 실패 · Re-import failed');
+      }
+    });
+
+    // Generic Confirm & Modal Close
+    $('confirmCancelBtn').addEventListener('click', () => {
+      confirmCallback = null;
+      closeModal('confirmModal');
+    });
+
+    $('confirmOkBtn').addEventListener('click', () => {
+      const cb = confirmCallback;
+      confirmCallback = null;
+      closeModal('confirmModal');
+      if (cb) cb();
+    });
+
+    document.querySelectorAll('[data-close-modal]').forEach(btn => {
+      btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close-modal')));
+    });
+
+    ['editTxModal', 'newCycleModal', 'categoryModal', 'settingsModal', 'confirmModal'].forEach(id => {
+      $(id).addEventListener('click', (e) => {
+        if (e.target === $(id)) closeModal(id);
+      });
+    });
+
+    // Initial Render & Cloud Sync Startup
+    renderAll();
+    initFirebaseSync();
+  </script>
+</body>
+</html>
